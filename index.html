@@ -400,6 +400,10 @@ body.xmas .gate, body.xmas #app { background-image: radial-gradient(circle at 50
 .gct b { color: #ff5d6c; margin-right: 8px; }
 .gcl { display: grid; gap: 6px; color: #cfe6d8; font-size: 13px; }
 .gadm { margin-top: 18px; background: none; border: 0; color: #5c7f6b; font-size: 11px; cursor: pointer; }
+body:not(.fcnew) .newonly, body:not(.fcnew) #vw, body:not(.fcnew) #cm, body:not(.fcnew) #snowfx { display: none !important; }
+.cdbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; padding: 7px 12px; background: linear-gradient(90deg, #a81e30, #1c6b3d); color: #fff; font-size: 12px; border-bottom: 1px solid #ffffff33; }
+.cdbar b { font-family: var(--disp); font-size: 16px; font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+.cdbar i { font-style: normal; opacity: .8; }
 
 </style>
 </head>
@@ -409,6 +413,14 @@ body.xmas .gate, body.xmas #app { background-image: radial-gradient(circle at 50
 'use strict';
 /* 데이터: 팀, 포메이션, 선수, 팩, 저장 */
 window.FC = window.FC || {};
+/* 출시 일정 (한국 시간): 12/12 08:00부터 카운트다운, 12:00에 VER 4.0 오픈. 그 전에는 옛날 버전(BETA 0.7)으로 동작 */
+FC.LEGACY_END = Date.parse('2026-12-12T08:00:00+09:00');
+FC.RELEASE = Date.parse('2026-12-12T12:00:00+09:00');
+FC.clockOff = 0; // 어드민 시계 시뮬레이션용 (세션 동안만 유지)
+try { FC.clockOff = +sessionStorage.getItem('fc_off') || 0; } catch (e) { }
+FC.now = () => Date.now() + FC.clockOff;
+FC.NEW = FC.now() >= FC.RELEASE;
+try { if (sessionStorage.getItem('fc_preview') === '1') FC.NEW = true; } catch (e) { }
 (function () {
   const FC = window.FC;
   const R = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
@@ -569,6 +581,7 @@ window.FC = window.FC || {};
 
   FC.EVO_COST = [3000, 6000, 12000, 25000, 50000, 80000, 120000, 180000, 260000, 400000, 560000, 800000, 1100000, 1500000, 2000000, 2700000, 3600000, 4800000, 6200000, 8000000, 10000000, 12500000, 15000000, 18000000, 22000000];
   FC.EVO_MAX = 25;
+  if (!FC.NEW) { FC.EVO_COST.length = 10; FC.EVO_MAX = 10; FC.POOL.splice(FC.POOL.findIndex(e => e[0] === '말디니')); FC.PACKS = FC.PACKS.filter(p => !p.xmas); }
 
   const KEY = 'fcmobile_like_save_v1';
   FC.save = () => { try { localStorage.setItem(KEY, JSON.stringify(FC.state)); } catch (e) { /* 저장 불가 환경 */ } };
@@ -727,12 +740,12 @@ window.FC = window.FC || {};
     this.events.push({ type: 'goal', team: scorer, name: this.ball.lastP ? this.ball.lastP.name : '' });
     this.ball.owner = null; this.ball.vx = this.ball.vy = 0; this.ball.z = 0;
     this.goalsH[this.half - 1]++;
-    this.dead = 3.6;
+    this.dead = FC.NEW ? 3.6 : 2.4;
     this.after = { kind: 'kickoff', team: 1 - scorer };
     // 골 세리머니: 득점자가 코너 쪽으로 달려가고 동료들이 모인다
     let sp = this.ball.lastP;
     if (!sp || sp.team !== scorer || sp.isGK) sp = this.players.filter(p => p.team === scorer && !p.isGK).sort((a, c) => D(a.x, a.y, this.ball.x, this.ball.y) - D(c.x, c.y, this.ball.x, this.ball.y))[0];
-    if (sp) {
+    if (sp && FC.NEW) {
       const tx = scorer === 0 ? L - 90 : 90, ty = sp.y < W / 2 ? 70 : W - 70;
       const mates = this.players.filter(p => p.team === scorer && !p.isGK && p !== sp).sort((a, c) => D(a.x, a.y, tx, ty) - D(c.x, c.y, tx, ty)).slice(0, 3);
       this.celeb = { p: sp, t: 0, kind: Math.floor(Math.random() * 3), tx, ty, mates };
@@ -975,7 +988,7 @@ window.FC = window.FC || {};
     this.time += dt;
     const addT = m => m / 45 * this.halfLen;
     if (this.half === 1) {
-      if (this.e1 == null && this.time >= this.halfLen) { this.e1 = Math.min(5, 1 + this.goalsH[0]); this.events.push({ type: 'added', min: this.e1 }); }
+      if (this.e1 == null && this.time >= this.halfLen) { this.e1 = FC.NEW ? Math.min(5, 1 + this.goalsH[0]) : 0; if (this.e1) this.events.push({ type: 'added', min: this.e1 }); }
       if (this.e1 != null && this.time >= this.halfLen + addT(this.e1)) {
         this.half = 2; this.h1end = this.time;
         this.events.push({ type: 'half' });
@@ -984,7 +997,7 @@ window.FC = window.FC || {};
       }
     } else {
       const rel = this.time - this.h1end;
-      if (this.e2 == null && rel >= this.halfLen) { this.e2 = Math.min(5, 1 + this.goalsH[1]); this.events.push({ type: 'added', min: this.e2 }); }
+      if (this.e2 == null && rel >= this.halfLen) { this.e2 = FC.NEW ? Math.min(5, 1 + this.goalsH[1]) : 0; if (this.e2) this.events.push({ type: 'added', min: this.e2 }); }
       if (this.e2 != null && rel >= this.halfLen + addT(this.e2)) {
         this.over = true;
         this.events.push({ type: 'full' });
@@ -1765,7 +1778,7 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
     const tabs = [['home', '홈', '⌂'], ['squad', '스쿼드', '▦'], ['pack', '선수팩', '▣'], ['market', '이적시장', '⇄'], ['evo', '진화', '▲']];
     app().innerHTML = `<div class="top pad">${crest(t)}<div><div class="tname">${t.name}</div><div class="tsub">팀 오버롤 ${FC.myOvr()} · ${s.formation}</div></div>
       <div class="res"><span class="chip coin">${fmt(s.coins)}</span><span class="chip fp">${fmt(s.fp)}</span></div></div>
-      <div class="main pad" id="body">${body}</div>
+      ${FC.cdbarHTML()}<div class="main pad" id="body">${body}</div>
       <nav class="tabs">${tabs.map(x => `<button data-tab="${x[0]}" class="${U.tab === x[0] ? 'on' : ''}"><span class="ic">${x[2]}</span>${x[1]}</button>`).join('')}</nav>`;
     app().querySelectorAll('.tabs button').forEach(b => b.onclick = () => { U.tab = b.dataset.tab; U.slot = null; render(); });
   }
@@ -1795,13 +1808,13 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
       <h3>리그 순위</h3><div class="panel tbl-wrap"><table class="tbl"><tr><th>팀</th><th>경기</th><th>승</th><th>무</th><th>패</th><th>득실</th><th>승점</th></tr>
       ${rows.map(r => `<tr class="${r.i === me ? 'me' : ''}"><td>${r.t.name}</td><td>${L.p[r.i]}</td><td>${L.w[r.i]}</td><td>${L.d[r.i]}</td><td>${L.l[r.i]}</td><td>${r.gd > 0 ? '+' : ''}${r.gd}</td><td>${r.pts}</td></tr>`).join('')}</table></div>
       <h3>오늘의 보상</h3>${dailyHTML()}
-      <h3>일일 미션</h3>${missionHTML()}
+      ${FC.NEW ? `<h3>일일 미션</h3>${missionHTML()}` : ''}
       <h3>경기 설정</h3><div class="panel"><div class="row">
-        <label class="grow tsub">화면<br><select id="optView"><option value="2d">2D 화면</option><option value="3d">3D 화면 (NEW)</option></select></label>
-        <label class="grow tsub">3D 시점<br><select id="optCam"><option value="0">방송 시점</option><option value="1">추격 시점</option><option value="2">탑뷰</option></select></label>
+        <label class="grow tsub newonly">화면<br><select id="optView"><option value="2d">2D 화면</option><option value="3d">3D 화면 (NEW)</option></select></label>
+        <label class="grow tsub newonly">3D 시점<br><select id="optCam"><option value="0">방송 시점</option><option value="1">추격 시점</option><option value="2">탑뷰</option></select></label>
         <label class="grow tsub">그래픽 품질<br><select id="optGfx"><option value="high">높음</option><option value="low">낮음 (저사양)</option></select></label>
-        <label class="grow tsub">리그 난이도<br><select id="optLd"><option value="0">쉬움 (보상 ×0.8)</option><option value="1">보통</option><option value="2">어려움 (보상 ×1.4)</option><option value="3">월드클래스 (보상 ×2)</option></select></label>
-        <label class="grow tsub">크리스마스 테마<br><select id="optXm"><option value="auto">자동 (12월)</option><option value="on">항상 켜기</option><option value="off">끄기</option></select></label>
+        <label class="grow tsub newonly">리그 난이도<br><select id="optLd"><option value="0">쉬움 (보상 ×0.8)</option><option value="1">보통</option><option value="2">어려움 (보상 ×1.4)</option><option value="3">월드클래스 (보상 ×2)</option></select></label>
+        <label class="grow tsub newonly">크리스마스 테마<br><select id="optXm"><option value="auto">자동 (12월)</option><option value="on">항상 켜기</option><option value="off">끄기</option></select></label>
         <label class="grow tsub">경기 시간<br><select id="optLen"><option value="40">빠르게 (전후반 40초)</option><option value="60">보통 (60초)</option><option value="120">길게 (120초)</option></select></label></div></div>
       <h3>친선 경기</h3><div class="panel"><div class="row">${FC.TEAMS.filter(t => t.id !== me).map(t => `<button class="btn sec fr" data-o="${t.id}">${t.short} 상대</button>`).join('')}
       <select id="diff" style="background:var(--bg3);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:9px"><option value="0">쉬움</option><option value="1" selected>보통</option><option value="2">어려움</option><option value="3">월드클래스</option></select></div>
@@ -1851,11 +1864,12 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
     };
     $('#notes').onclick = () => FC.showNotes();
     FC.xmasBind(render);
+    if (!FC.NEW) { const o3 = document.querySelector('#diff option[value="3"]'); if (o3) o3.remove(); }
     const xm = $('#optXm'); xm.value = FC.opt.xmas || 'auto'; xm.onchange = () => { FC.opt.xmas = xm.value; FC.saveOpt(); FC.applyTheme(); render(); };
     const p = $('#play');
     if (p) p.onclick = () => {
       const opp = FC.ROUNDS[s.league.round].find(m => m.includes(s.teamId)).find(x => x !== s.teamId);
-      FC.startMatch(opp, FC.opt.ld == null ? 1 : FC.opt.ld, true);
+      FC.startMatch(opp, FC.NEW && FC.opt.ld != null ? FC.opt.ld : 1, true);
     };
     const n = $('#next');
     if (n) n.onclick = () => { s.season++; FC.newSeason(); s.market = FC.genMarket(); FC.save(); render(); };
@@ -2270,12 +2284,11 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
   FC.render = render;
   FC.crestHTML = crest;
   FC.fmt = fmt;
-  FC.VERSION = 'VER 4.0';
+  FC.VERSION = FC.NEW ? 'VER 4.0' : 'BETA 0.7';
   FC.STUDIO = 'LUCKY STUDIO';
 
   /* ---------- 어드민 패널 ---------- */
-  const ADMIN_HASH = 5362524;
-  const hashCode = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h; };
+  FC.adminOK = s => { s = s.trim(); let a = 5381, b = 52711; for (let i = 0; i < s.length; i++) { a = ((a * 33) ^ s.charCodeAt(i)) >>> 0; b = (Math.imul(b, 31) + s.charCodeAt(i) * 2654435761) >>> 0; } return a === 3065169478 && b === 1768718756; };
   function adminPanel() {
     const m = document.createElement('div');
     m.className = 'modal'; m.id = 'admin';
@@ -2288,7 +2301,7 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
       $('#ax').onclick = close;
       $('#af').onsubmit = e => {
         e.preventDefault();
-        if (hashCode(inp.value.trim()) === ADMIN_HASH) { tools(); return; }
+        if (FC.adminOK(inp.value)) { tools(); return; }
         $('#aerr').textContent = '비밀번호가 맞지 않습니다.';
         inp.value = ''; inp.classList.remove('shake'); void inp.offsetWidth; inp.classList.add('shake'); inp.focus();
       };
@@ -2301,6 +2314,9 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
         <h3>재화</h3><div class="row"><button class="btn sec" data-a="coin1">코인 +100,000</button><button class="btn sec" data-a="coin2">코인 +1,000,000</button><button class="btn sec" data-a="fp">FP +1,000</button></div>
         <h3>선수 추가</h3><div class="row"><select id="asel">${opts}</select><button class="btn sec" data-a="add">추가</button><button class="btn sec" data-a="addall">전체 선수 추가</button></div>
         <h3>선수 강화</h3><div class="row"><button class="btn sec" data-a="evoline">선발 전원 최대 진화</button><button class="btn sec" data-a="evoall">보유 전원 최대 진화</button></div>
+        <h3>출시</h3><div class="row"><button class="btn sec" data-a="preview">VER 4.0 미리보기 (새로고침)</button><button class="btn sec" data-a="gateview">카운트다운 화면 보기</button></div>
+        <div class="row" style="margin-top:6px"><button class="btn sec" data-a="sim8">⏱ 07:59:52 테스트 (8시 전환)</button><button class="btn sec" data-a="sim12">⏱ 11:59:52 테스트 (12시 오픈)</button><button class="btn sec" data-a="simoff">테스트 해제</button></div>
+        <div class="tsub">테스트는 새로고침 후 8초 뒤에 시간이 넘어가며, 이 탭에서만 적용됩니다. 해제하면 실제 시간으로 돌아옵니다.</div>
         <h3>재화 직접 입력</h3><div class="row"><input id="ac" type="number" min="0" placeholder="코인" style="width:110px"><button class="btn sec" data-a="csetadd">코인 더하기</button><button class="btn sec" data-a="cset">코인 설정</button></div>
         <div class="row" style="margin-top:6px"><input id="af2" type="number" min="0" placeholder="FP" style="width:110px"><button class="btn sec" data-a="fadd">FP 더하기</button><button class="btn sec" data-a="fset">FP 설정</button></div>
         <h3>선수 관리</h3><div class="row"><select id="aown"></select></div>
@@ -2326,6 +2342,15 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
         else if (a === 'addall') { FC.POOL.forEach(e => s.players.push(FC.poolPlayer(e))); FC.toast('전체 선수 추가 완료'); }
         else if (a === 'evoline') { s.lineup.forEach(u => { FC.byUid(u).evo = FC.EVO_MAX; }); FC.toast('선발 전원 최대 진화'); }
         else if (a === 'evoall') { s.players.forEach(p => { p.evo = FC.EVO_MAX; }); FC.toast('보유 전원 최대 진화'); }
+        else if (a === 'gateview') { FC.showGate(true); return; }
+        else if (a === 'sim8' || a === 'sim12' || a === 'simoff') {
+          try {
+            if (a === 'simoff') { sessionStorage.removeItem('fc_off'); sessionStorage.removeItem('fc_preview'); }
+            else { sessionStorage.removeItem('fc_preview'); sessionStorage.setItem('fc_off', String((a === 'sim8' ? FC.LEGACY_END : FC.RELEASE) - 8000 - Date.now())); }
+          } catch (e) { }
+          location.reload(); return;
+        }
+        else if (a === 'preview') { try { sessionStorage.setItem('fc_preview', '1'); } catch (e) { } location.reload(); return; }
         else if (a === 'csetadd') { s.coins += num('#ac'); }
         else if (a === 'cset') { s.coins = num('#ac'); }
         else if (a === 'fadd') { s.fp += num('#af2'); }
@@ -2416,13 +2441,13 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
   FC.showNotes = () => {
     const m = document.createElement('div');
     m.className = 'modal';
-    m.innerHTML = `<div class="panel adm"><div class="row" style="justify-content:space-between"><h2 style="margin:0">업데이트 내역</h2><button class="btn" id="nclose">확인</button></div>${NOTES.map(n => `<h3>${n[0]}${n[1] ? ' · ' + n[1] : ''}</h3><ul style="margin:0;padding-left:18px;line-height:1.7">${n[2].map(x => `<li>${x}</li>`).join('')}</ul>`).join('')}
+    m.innerHTML = `<div class="panel adm"><div class="row" style="justify-content:space-between"><h2 style="margin:0">업데이트 내역</h2><button class="btn" id="nclose">확인</button></div>${(FC.NEW ? NOTES : NOTES.filter(n => /^BETA/.test(n[0]))).map(n => `<h3>${n[0]}${n[1] ? ' · ' + n[1] : ''}</h3><ul style="margin:0;padding-left:18px;line-height:1.7">${n[2].map(x => `<li>${x}</li>`).join('')}</ul>`).join('')}
       <div class="tsub" style="margin-top:14px">제작자 ${FC.STUDIO} · ${FC.VERSION}</div></div>`;
     document.body.appendChild(m);
     $('#nclose').onclick = () => m.remove();
   };
   FC.boot = () => {
-    FC.loadOpt(); FC.load(); FC.xmasInit(); render();
+    FC.loadOpt(); if (!FC.NEW) FC.opt.view = '2d'; FC.load(); FC.xmasInit(); render();
     FC.gate(() => FC.loading(1900, () => { if (FC.opt.seen !== FC.VERSION) { FC.opt.seen = FC.VERSION; FC.saveOpt(); FC.showNotes(); } }));
   };
 })();
@@ -2507,7 +2532,7 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
     el.addEventListener('contextmenu', e => e.preventDefault());
     document.body.appendChild(el);
     fit();
-    setMode(FC.opt.view === '3d', true);
+    setMode(FC.NEW && FC.opt.view === '3d', true);
   }
 
   const CAMS = ['방송 시점', '추격 시점', '탑뷰'];
@@ -2878,12 +2903,12 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
     const res = g > ga ? 'win' : g < ga ? 'loss' : 'draw';
     let coin = { win: 5000, draw: 2500, loss: 1500 }[res] + g * 300, fp = { win: 50, draw: 20, loss: 10 }[res];
     if (!cur.isLeague) { coin = Math.floor(coin / 2); fp = Math.floor(fp / 2); }
-    const dm = [0.8, 1, 1.4, 2][cur.diff] || 1;
+    const dm = FC.NEW ? ([0.8, 1, 1.4, 2][cur.diff] || 1) : 1;
     coin = Math.floor(coin * dm); fp = Math.floor(fp * dm);
     s.wstreak = res === 'win' ? (s.wstreak || 0) + 1 : 0;
-    const sb = res === 'win' ? Math.min(s.wstreak, 5) * 1000 : 0;
+    const sb = FC.NEW && res === 'win' ? Math.min(s.wstreak, 5) * 1000 : 0;
     const xb = FC.xmasFlag ? Math.floor(coin * .5) : 0; coin += xb + sb; cur.bonus = { dm, sb, xb, streak: s.wstreak };
-    const mi = FC.mis(); mi.matches++; mi.goals += g; if (res === 'win') mi.wins++; mi.tackles += cur.stats.steals[0] || 0;
+    if (FC.NEW) { const mi = FC.mis(); mi.matches++; mi.goals += g; if (res === 'win') mi.wins++; mi.tackles += cur.stats.steals[0] || 0; }
     s.coins += coin; s.fp += fp;
     if (cur.isLeague) {
       const L2 = s.league, me = s.teamId;
@@ -2934,12 +2959,13 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
 (() => {
   const $ = s => document.querySelector(s);
   FC.xmasOn = () => {
+    if (!FC.NEW) return false;
     const m = FC.opt.xmas || 'auto';
     if (m === 'on') return true;
     if (m === 'off') return false;
     return new Date().getMonth() === 11; // 12월 전체
   };
-  FC.applyTheme = () => { FC.xmasFlag = FC.xmasOn(); document.body.classList.toggle('xmas', FC.xmasFlag); const c = $('#snowfx'); if (c) c.style.display = FC.xmasFlag ? 'block' : 'none'; };
+  FC.applyTheme = () => { document.body.classList.toggle('fcnew', !!FC.NEW); FC.xmasFlag = FC.xmasOn(); document.body.classList.toggle('xmas', FC.xmasFlag); const c = $('#snowfx'); if (c) c.style.display = FC.xmasFlag ? 'block' : 'none'; };
 
   /* ---------- 눈 ---------- */
   FC.snowOn = (cv, n) => {
@@ -2975,6 +3001,7 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
     <circle class="o b" cx="66" cy="136" r="5.5" fill="#ff4d5e"/><circle class="o a" cx="100" cy="132" r="5.5" fill="#ffd54a"/><circle class="o c" cx="136" cy="140" r="5.5" fill="#ff8ad8"/>
     <circle class="o c" cx="52" cy="184" r="6" fill="#ffd54a"/><circle class="o a" cx="92" cy="170" r="6" fill="#59c7ff"/><circle class="o b" cx="128" cy="180" r="6" fill="#ff4d5e"/><circle class="o a" cx="154" cy="192" r="6" fill="#ffd54a"/></svg>`;
   FC.loading = (ms, done, text) => {
+    if (!FC.NEW) { done && done(); return; }
     const x = FC.xmasOn();
     const el = document.createElement('div');
     el.className = 'ld' + (x ? ' xm' : '');
@@ -3045,15 +3072,18 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
   /* ---------- 경기 시작 로딩 ---------- */
   const sm = FC.startMatch; let busy = false;
   FC.startMatch = function () {
+    if (!FC.NEW) { sm.apply(null, arguments); return; }
     if (busy) return; busy = true;
     const a = arguments;
     FC.loading(1100, () => { busy = false; sm.apply(null, a); });
   };
 
-  /* ---------- 출시 카운트다운 (2026-12-12 00:00 KST 자동 오픈) ---------- */
-  const RELEASE = Date.parse('2026-12-12T12:00:00+09:00');
-  FC.gate = cb => {
-    if (Date.now() >= RELEASE) { cb(); return; }
+  /* ---------- 출시 카운트다운 ----------
+     ~12/12 07:59 옛날 버전(BETA 0.7) 플레이 / 08:00~11:59 카운트다운 / 12:00 VER 4.0 자동 오픈(새로고침) */
+  const RELEASE = FC.RELEASE;
+  const preview = () => { try { sessionStorage.setItem('fc_preview', '1'); } catch (e) { } location.reload(); };
+  function showGate(closable) {
+    if (document.querySelector('.gatecd')) return;
     const el = document.createElement('div');
     el.className = 'gatecd';
     el.innerHTML = `<canvas class="ldsnow"></canvas><div class="ldbox">
@@ -3064,28 +3094,44 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
       <div class="gct" id="gct">--</div>
       <div class="gcl"><span>🎮 2.0 · 3D 모드, 뽑기 연출</span><span>📋 3.0 · 일일 미션, 월드클래스 난이도</span><span>🎄 4.0 · 크리스마스 이벤트, 세리머니, 추가시간, 신규 선수 38명</span></div>
       <div class="ldtip" style="margin-top:18px">출시 시각이 되면 자동으로 열립니다</div>
-      <button class="gadm" id="gadm">관리자</button></div>`;
+      ${closable ? '<button class="btn" id="gclose" style="margin-top:16px">닫기 (관리자 미리보기)</button>' : '<button class="gadm" id="gadm">관리자</button>'}</div>`;
     document.body.appendChild(el);
     FC.snowOn(el.querySelector('.ldsnow'), 100);
-    const open = () => { clearInterval(iv); el.classList.add('out'); setTimeout(() => el.remove(), 350); cb(); };
     const pad = n => String(n).padStart(2, '0');
     const tick = () => {
-      const r = RELEASE - Date.now();
-      if (r <= 0) { open(); return; }
+      const r = RELEASE - FC.now();
+      if (r <= 0) { clearInterval(iv); location.reload(); return; }
       const d = Math.floor(r / 864e5), h = Math.floor(r % 864e5 / 36e5), m = Math.floor(r % 36e5 / 6e4), s = Math.floor(r % 6e4 / 1e3);
       el.querySelector('#gct').innerHTML = `<b>D-${d}</b> ${pad(h)}:${pad(m)}:${pad(s)}`;
     };
     const iv = setInterval(tick, 250); tick();
-    el.querySelector('#gadm').onclick = () => {
+    if (closable) el.querySelector('#gclose').onclick = () => { clearInterval(iv); el.remove(); };
+    else el.querySelector('#gadm').onclick = () => {
       if (el.querySelector('#gpw')) return;
       const w = document.createElement('div'); w.className = 'row'; w.style.cssText = 'justify-content:center;margin-top:10px';
       w.innerHTML = '<input id="gpw" type="password" placeholder="비밀번호" style="width:130px"><button class="btn sec" id="gok">입장</button>';
       el.querySelector('.ldbox').appendChild(w);
-      const h = s => { let v = 5381; for (let i = 0; i < s.length; i++) v = ((v * 33) ^ s.charCodeAt(i)) >>> 0; return v; };
-      const go = () => { if (h(el.querySelector('#gpw').value) === 5362524) open(); else FC.toast('비밀번호가 틀렸습니다'); };
+      const go = () => { if (FC.adminOK(el.querySelector('#gpw').value)) preview(); else FC.toast('비밀번호가 틀렸습니다'); };
       el.querySelector('#gok').onclick = go; el.querySelector('#gpw').onkeydown = e => { if (e.key === 'Enter') go(); };
     };
+  }
+  FC.showGate = showGate;
+  FC.gate = cb => {
+    if (FC.NEW) { cb(); return; }                       // 출시 후 (또는 미리보기)
+    const now = FC.now();
+    if (now >= FC.LEGACY_END) { showGate(); return; }   // 08:00~12:00 카운트다운
+    cb();                                               // 옛날 버전으로 플레이
+    setTimeout(() => showGate(), FC.LEGACY_END - now);          // 08:00이 되면 켜둔 화면도 카운트다운으로 전환
   };
+
+  /* ---------- 로비 상단 카운트다운 바 (옛날 버전에서만) ---------- */
+  FC.cdbarHTML = () => FC.NEW ? '' : '<div class="cdbar" id="cdbar"></div>';
+  setInterval(() => {
+    const el = document.getElementById('cdbar'); if (!el) return;
+    const r = FC.RELEASE - FC.now(); if (r <= 0) return;
+    const p = n => String(n).padStart(2, '0'), d = Math.floor(r / 864e5), h = Math.floor(r % 864e5 / 36e5), m = Math.floor(r % 36e5 / 6e4), s = Math.floor(r % 6e4 / 1e3);
+    el.innerHTML = `<span>🎄 VER 4.0 업데이트까지</span><b>${d > 0 ? 'D-' + d + ' ' : ''}${p(h)}:${p(m)}:${p(s)}</b><i>12/12 낮 12시 오픈</i>`;
+  }, 250);
 
   /* ---------- 초기화 ---------- */
   FC.xmasInit = () => {
