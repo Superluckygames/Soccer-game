@@ -2,9 +2,9 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>html{color-scheme:dark}body{margin:0;background:#0b1020}[hidden]{display:none!important}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>FC 풋볼 리그</title>
+
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap">
 <style>
 /* 레이아웃: 상단 재화 바 / 본문 / 하단 탭. 경기 화면은 위 경기장 + 아래 조작부, 가로모드는 오버레이 */
@@ -405,6 +405,45 @@ body:not(.fcnew) .newonly, body:not(.fcnew) #vw, body:not(.fcnew) #cm, body:not(
 .cdbar b { font-family: var(--disp); font-size: 16px; font-variant-numeric: tabular-nums; letter-spacing: .04em; }
 .cdbar i { font-style: normal; opacity: .8; }
 
+/* ===== VER 4.1: 카드 사진 크게, 이터널, 잠금, 선수 설명 ===== */
+body.v41 .card .ss { display: none !important; }
+body.v41 .card .av { flex: 1 1 auto; } body.v41 .card .av svg { height: 112%; margin-bottom: -2px; }
+.card .lk { position: absolute; left: 4px; top: 4px; font-size: 10px; line-height: 1; z-index: 3; }
+.slot .card .lk, .mk .card .lk { font-size: 8px; left: 2px; top: 2px; }
+.r-eternal { background: linear-gradient(120deg, #1b0f3a, #5b2bd6 22%, #19d3ff 42%, #ff5ad9 62%, #ffe36b 80%, #5b2bd6); background-size: 300% 300%; color: #fff; box-shadow: 0 0 20px rgba(120, 90, 255, .75), 0 0 2px #fff inset; animation: etnbg 5s linear infinite; }
+.r-eternal .o, .r-eternal .p, .r-eternal .nm { color: #fff; text-shadow: 0 1px 6px #000a; }
+.r-eternal::after { content: 'ETERNAL'; position: absolute; left: 0; right: 0; top: 36%; text-align: center; font-size: 7px; letter-spacing: .12em; color: #ffffffcc; transform: rotate(-90deg) translateX(-14px); pointer-events: none; }
+@keyframes etnbg { to { background-position: 300% 0; } }
+.pinfo { max-width: 460px; width: calc(100% - 32px); }
+.mk .info small.st { display: block; margin-top: 2px; font-size: 11px; }
+.mk .sbtn { display: grid; gap: 6px; }
+.mk .sbtn .btn { padding: 7px 10px; font-size: 12px; }
+.bulk { margin-bottom: 10px; border-color: #ff5d6c; }
+.tcard { min-width: 0; } .tcard b { word-break: keep-all; font-size: 17px; }
+
+/* ===== VER 4.1 카운트다운 (6:25 → 6:30) ===== */
+body:not(.v41) .card .av svg { height: 100%; margin-bottom: 0; }
+.cdbar.c41 { background: linear-gradient(90deg, #5b2bd6, #19a7d3 55%, #c026d3); }
+.g41 { position: fixed; inset: 0; z-index: 600; display: grid; place-items: center; background: #03030a; overflow: hidden; }
+.g41fx { position: absolute; inset: 0; width: 100%; height: 100%; }
+.g41c { position: relative; z-index: 2; text-align: center; padding: 20px; max-width: 520px; width: 100%; }
+.g41top { color: #a9a3d9; letter-spacing: .4em; font-size: 12px; }
+.g41ver { font-family: var(--disp); font-size: clamp(54px, 18vw, 110px); line-height: 1.05; margin: 8px 0 0; color: #fff; position: relative; text-shadow: 0 0 20px #9b6bff, 0 0 60px #6b3bff, 0 0 120px #3b8bff; animation: g41gl 2.6s steps(1) infinite; }
+@keyframes g41gl { 0%, 90%, 100% { transform: none; text-shadow: 0 0 20px #9b6bff, 0 0 60px #6b3bff, 0 0 120px #3b8bff; } 92% { transform: translate(-4px, 1px); text-shadow: 4px 0 #ff2bd6, -4px 0 #19d3ff; } 95% { transform: translate(5px, -1px); text-shadow: -5px 0 #ff2bd6, 5px 0 #19d3ff; } }
+.g41sub { color: #d9d2ff; font-weight: 800; letter-spacing: .12em; margin-top: 2px; }
+.g41time { font-family: var(--disp); font-size: clamp(64px, 24vw, 148px); font-variant-numeric: tabular-nums; margin: 18px 0 6px; color: #fff; letter-spacing: .03em; text-shadow: 0 0 14px #19d3ff, 0 0 44px #19d3ff, 0 0 100px #7b3bff; }
+.g41.hot .g41time { color: #ffdede; text-shadow: 0 0 14px #ff2b5e, 0 0 50px #ff2b5e, 0 0 110px #ff7b3b; animation: g41hb .5s ease-in-out infinite alternate; }
+@keyframes g41hb { to { transform: scale(1.05); } }
+.g41lbl { color: #ffe36b; font-weight: 900; letter-spacing: .2em; font-size: 15px; }
+.g41chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
+.g41chips span { background: #ffffff14; border: 1px solid #ffffff40; border-radius: 99px; padding: 6px 12px; font-size: 12px; color: #e8e4ff; backdrop-filter: none; }
+.g41big { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; font-family: var(--disp); font-size: min(62vw, 70vh); color: #fff; pointer-events: none; opacity: 0; text-shadow: 0 0 40px #ff2b5e, 0 0 140px #ff2b5e; }
+.g41big.pop { animation: g41pop .95s ease-out; }
+.g41big.open { font-size: min(26vw, 40vh); color: #ffe36b; text-shadow: 0 0 40px #ffb300, 0 0 160px #ff5ad9; animation: g41open 1.7s ease-out forwards; }
+@keyframes g41pop { 0% { opacity: .95; transform: scale(2.2); } 55% { opacity: .5; transform: scale(1); } 100% { opacity: 0; transform: scale(.85); } }
+@keyframes g41open { 0% { opacity: 1; transform: scale(3); } 30% { opacity: 1; transform: scale(1); } 100% { opacity: 1; transform: scale(1.08); } }
+.g41flash { position: absolute; inset: 0; z-index: 4; background: #fff; opacity: 0; pointer-events: none; transition: opacity .12s; }
+
 </style>
 </head>
 <body>
@@ -415,12 +454,16 @@ body:not(.fcnew) .newonly, body:not(.fcnew) #vw, body:not(.fcnew) #cm, body:not(
 window.FC = window.FC || {};
 /* 출시 일정 (한국 시간): 12/12 08:00부터 카운트다운, 12:00에 VER 4.0 오픈. 그 전에는 옛날 버전(BETA 0.7)으로 동작 */
 FC.LEGACY_END = Date.parse('2026-12-12T08:00:00+09:00');
-FC.RELEASE = Date.parse('2026-12-12T12:00:00+09:00');
+FC.RELEASE = Date.parse('2026-12-12T11:00:00+09:00');
 FC.clockOff = 0; // 어드민 시계 시뮬레이션용 (세션 동안만 유지)
 try { FC.clockOff = +sessionStorage.getItem('fc_off') || 0; } catch (e) { }
 FC.now = () => Date.now() + FC.clockOff;
 FC.NEW = FC.now() >= FC.RELEASE;
-try { if (sessionStorage.getItem('fc_preview') === '1') FC.NEW = true; } catch (e) { }
+FC.GATE41 = Date.parse('2026-12-12T18:25:00+09:00'); // VER 4.1 카운트다운 화면 시작
+FC.REL41 = Date.parse('2026-12-12T18:30:00+09:00');  // VER 4.1 오픈
+FC.V41 = FC.now() >= FC.REL41;
+try { if (sessionStorage.getItem('fc_preview') === '1') { FC.NEW = true; FC.V41 = true; } } catch (e) { }
+FC.ACTIVE = () => (FC.V41 ? FC.TEAMS : FC.TEAMS.slice(0, 4)); // 4.1 전에는 기존 4팀만
 (function () {
   const FC = window.FC;
   const R = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
@@ -432,7 +475,20 @@ try { if (sessionStorage.getItem('fc_preview') === '1') FC.NEW = true; } catch (
     { id: 0, name: '명보 나가 FC', short: '명보', c1: '#d62839', c2: '#ffffff', txt: '#ffffff', gk: '#f2c230', ovr: 70, tag: '공격 축구' },
     { id: 1, name: '종현 FC', short: '종현', c1: '#1f9d55', c2: '#f4f1de', txt: '#ffffff', gk: '#ff7b54', ovr: 69, tag: '빠른 역습' },
     { id: 2, name: '바르는셀로나', short: '바르셀', c1: '#a50044', c2: '#0b4f9c', txt: '#ffffff', gk: '#5ee6a0', ovr: 75, tag: '점유율 축구' },
-    { id: 3, name: 'GGFC', short: 'GG', c1: '#f2c230', c2: '#15161c', txt: '#15161c', gk: '#4cc9f0', ovr: 72, tag: '단단한 수비' }
+    { id: 3, name: 'GGFC', short: 'GG', c1: '#f2c230', c2: '#15161c', txt: '#15161c', gk: '#4cc9f0', ovr: 72, tag: '단단한 수비' },
+    { id: 4, name: '최예준FC', short: '최예준', c1: '#2d7be5', c2: '#ffffff', txt: '#ffffff', gk: '#f2c230', ovr: 71, tag: '측면 돌파' },
+    { id: 5, name: 'FC바려나', short: '바려나', c1: '#7b2cbf', c2: '#f4f1de', txt: '#ffffff', gk: '#5ee6a0', ovr: 68, tag: '짧은 패스' },
+    { id: 6, name: '현서FC', short: '현서', c1: '#0fb5ae', c2: '#0b2545', txt: '#ffffff', gk: '#ff7b54', ovr: 70, tag: '균형 잡힌 팀' },
+    { id: 7, name: '야준FC', short: '야준', c1: '#ef8a17', c2: '#1b1b1b', txt: '#ffffff', gk: '#4cc9f0', ovr: 69, tag: '압박 축구' },
+    { id: 8, name: '변기수FC', short: '변기수', c1: '#e63946', c2: '#f1faee', txt: '#ffffff', gk: '#a8dadc', ovr: 67, tag: '몸빵 축구' },
+    { id: 9, name: '종민FC', short: '종민', c1: '#3a86ff', c2: '#ffbe0b', txt: '#ffffff', gk: '#fb5607', ovr: 72, tag: '빠른 역습' },
+    { id: 10, name: '명보짱 하이 나가가스끼', short: '명보짱', c1: '#ff006e', c2: '#ffffff', txt: '#ffffff', gk: '#ffd60a', ovr: 74, tag: '화끈한 공격' },
+    { id: 11, name: '최이야FC', short: '최이야', c1: '#06d6a0', c2: '#073b4c', txt: '#073b4c', gk: '#ef476f', ovr: 70, tag: '점유율 축구' },
+    { id: 12, name: '케케크롱', short: '케케', c1: '#264653', c2: '#e9c46a', txt: '#ffffff', gk: '#e76f51', ovr: 66, tag: '단단한 수비' },
+    { id: 13, name: '조선인민주의공화국FC', short: '조선', c1: '#c1121f', c2: '#003049', txt: '#ffffff', gk: '#fdf0d5', ovr: 73, tag: '규율 축구' },
+    { id: 14, name: 'FC포르투', short: '포르투', c1: '#1d4ed8', c2: '#ffffff', txt: '#ffffff', gk: '#facc15', ovr: 75, tag: '전술 축구' },
+    { id: 15, name: '니콜라 잭슨FC', short: '잭슨', c1: '#16a34a', c2: '#fde047', txt: '#ffffff', gk: '#f472b6', ovr: 68, tag: '스피드 축구' },
+    { id: 16, name: '리숭뱀FC', short: '리숭뱀', c1: '#4d908e', c2: '#f9c74f', txt: '#ffffff', gk: '#f94144', ovr: 69, tag: '변칙 축구' }
   ];
 
   // [포지션, 가로(0 왼쪽~1 오른쪽), 깊이(0 자기 골대~1 상대 골대)]
@@ -467,13 +523,13 @@ try { if (sessionStorage.getItem('fc_preview') === '1') FC.NEW = true; } catch (
     ['황종민', 'RW', 78], ['김현종', 'ST', 77], ['남현도', 'CM', 76], ['감스트', 'CAM', 75], ['탈모탄조', 'ST', 74],
     ['어딜만조', 'GK', 72], ['박순돌(67)', 'CB', 67],
     // VER 3.1 추가 선수
-    ['말디니', 'CB', 95], ['베켄바우어', 'CB', 94], ['네스타', 'CB', 93], ['라모스', 'CB', 92], ['반다이크', 'CB', 91],
-    ['비디치', 'CB', 90], ['칸나바로', 'CB', 90], ['페페', 'CB', 89], ['그바르디올', 'CB', 88], ['홍명보', 'CB', 87], ['마갈량이스', 'CB', 85],
-    ['카를루스', 'LB', 93], ['마르셀루', 'LB', 90], ['이영표', 'LB', 86], ['아우베르트', 'LB', 80], ['광순이형', 'LB', 87],
-    ['알베스', 'RB', 92], ['카푸', 'RB', 91], ['아놀드', 'RB', 89], ['쿤데', 'RB', 87], ['요렌테', 'RB', 84],
-    ['더브라위너', 'CM', 94], ['제라드', 'CM', 92], ['벨링엄', 'CM', 91], ['야야투레', 'CM', 91], ['페드리', 'CM', 90],
+    ['말디니', 'CB', 97], ['베켄바우어', 'CB', 97], ['네스타', 'CB', 96], ['라모스', 'CB', 95], ['반다이크', 'CB', 91],
+    ['비디치', 'CB', 94], ['칸나바로', 'CB', 95], ['페페', 'CB', 89], ['그바르디올', 'CB', 88], ['홍명보', 'CB', 87], ['마갈량이스', 'CB', 85],
+    ['카를루스', 'LB', 96], ['마르셀루', 'LB', 94], ['이영표', 'LB', 86], ['아우베르트', 'LB', 80], ['광순이형', 'LB', 87],
+    ['알베스', 'RB', 95], ['카푸', 'RB', 94], ['아놀드', 'RB', 89], ['쿤데', 'RB', 87], ['요렌테', 'RB', 84],
+    ['더브라위너', 'CM', 94], ['제라드', 'CM', 92], ['벨링엄', 'CM', 91], ['야야투레', 'CM', 94], ['페드리', 'CM', 90],
     ['발베르데', 'CM', 89], ['유상철', 'CM', 85], ['김영희', 'CM', 70],
-    ['로드리', 'CDM', 92], ['비에이라', 'CDM', 90], ['마켈렐레', 'CDM', 86], ['김철수', 'CDM', 70], ['이찬영', 'CDM', 70],
+    ['로드리', 'CDM', 92], ['비에이라', 'CDM', 94], ['마켈렐레', 'CDM', 86], ['김철수', 'CDM', 70], ['이찬영', 'CDM', 70],
     ['음바페', 'ST', 94], ['김메시', 'RW', 80], ['호기견', 'CF', 88]
   ];
 
@@ -502,7 +558,7 @@ try { if (sessionStorage.getItem('fc_preview') === '1') FC.NEW = true; } catch (
   FC.ovr = p => Math.min(p.base + p.evo * 2, 125);
   FC.stat = (p, k) => clamp(p.st[k] + p.evo * 2, 20, 99);
   FC.rarity = o => (o >= 94 ? 'icon' : o >= 88 ? 'wc' : o >= 80 ? 'gold' : o >= 70 ? 'silver' : 'bronze');
-  FC.RAR_LABEL = { icon: 'ICON', wc: '월드클래스', gold: '골드', silver: '실버', bronze: '브론즈' };
+  FC.RAR_LABEL = { eternal: '이터널', icon: 'ICON', wc: '월드클래스', gold: '골드', silver: '실버', bronze: '브론즈' };
 
   FC.state = null;
   FC.nextUid = () => (FC.state.uidc = (FC.state.uidc || 0) + 1);
@@ -549,7 +605,8 @@ try { if (sessionStorage.getItem('fc_preview') === '1') FC.NEW = true; } catch (
   FC.myOvr = () => FC.teamOvr(FC.myLineup(), FC.state.formation);
 
   FC.price = p => Math.max(300, Math.round(200 * Math.exp((Math.min(FC.ovr(p), 100) - 60) * 0.2) / 100) * 100);
-  FC.sellPrice = p => Math.floor(FC.price(p) * 0.6 / 100) * 100;
+  FC.sellPrice = p => p.eternal ? 2000000 : Math.floor(FC.price(p) * 0.6 / 100) * 100;
+  FC.pRarity = p => (p.eternal ? 'eternal' : FC.rarity(FC.ovr(p)));
 
   FC.poolPlayer = e => FC.newPlayer(e[0], e[1], e[2]);
 
@@ -581,14 +638,27 @@ try { if (sessionStorage.getItem('fc_preview') === '1') FC.NEW = true; } catch (
 
   FC.EVO_COST = [3000, 6000, 12000, 25000, 50000, 80000, 120000, 180000, 260000, 400000, 560000, 800000, 1100000, 1500000, 2000000, 2700000, 3600000, 4800000, 6200000, 8000000, 10000000, 12500000, 15000000, 18000000, 22000000];
   FC.EVO_MAX = 25;
+  if (!FC.V41) { const OLD = { '말디니': 95, '베켄바우어': 94, '네스타': 93, '라모스': 92, '비디치': 90, '칸나바로': 90, '마르셀루': 90, '카를루스': 93, '알베스': 92, '카푸': 91, '야야투레': 91, '비에이라': 90 }; FC.POOL.forEach(e => { if (OLD[e[0]]) e[2] = OLD[e[0]]; }); }
   if (!FC.NEW) { FC.EVO_COST.length = 10; FC.EVO_MAX = 10; FC.POOL.splice(FC.POOL.findIndex(e => e[0] === '말디니')); FC.PACKS = FC.PACKS.filter(p => !p.xmas); }
 
   const KEY = 'fcmobile_like_save_v1';
   FC.save = () => { try { localStorage.setItem(KEY, JSON.stringify(FC.state)); } catch (e) { /* 저장 불가 환경 */ } };
+  // 예전 저장 데이터를 새 구조(17팀, 아이콘 상향, 잠금)에 맞춘다
+  const ICONUP = { '말디니': 97, '베켄바우어': 97, '네스타': 96, '라모스': 95, '비디치': 94, '칸나바로': 95, '마르셀루': 94, '카를루스': 96, '알베스': 95, '카푸': 94, '야야투레': 94, '비에이라': 94 };
+  FC.migrate = () => {
+    const s = FC.state, N = FC.TEAMS.length;
+    FC.TEAMS.forEach(t => { if (t.id !== s.teamId && !s.squads[t.id]) s.squads[t.id] = FC.genSquad(t.ovr); });
+    const L = s.league;
+    if (L) {
+      ['pts', 'gf', 'ga', 'w', 'd', 'l', 'p'].forEach(k => { while (L[k].length < N) L[k].push(0); });
+      if (!L.teams) L.teams = [s.teamId, ...[0, 1, 2, 3].filter(i => i !== s.teamId)];
+    }
+    if (FC.V41) s.players.forEach(p => { const t = ICONUP[p.name]; if (t && !p.eternal && p.base < t) { const d = t - p.base; p.base = t; Object.keys(p.st).forEach(k => { p.st[k] = clamp(p.st[k] + d, 20, 99); }); } });
+  };
   FC.load = () => {
     try {
       const s = localStorage.getItem(KEY);
-      if (s) { FC.state = JSON.parse(s); return true; }
+      if (s) { FC.state = JSON.parse(s); FC.migrate(); return true; }
     } catch (e) { /* 무시 */ }
     return false;
   };
@@ -612,12 +682,14 @@ try { if (sessionStorage.getItem('fc_preview') === '1') FC.NEW = true; } catch (
   };
 
   FC.newSeason = () => {
-    const z = () => [0, 0, 0, 0];
-    FC.state.league = { round: 0, pts: z(), gf: z(), ga: z(), w: z(), d: z(), l: z(), p: z(), done: false };
+    const N = FC.TEAMS.length, z = () => new Array(N).fill(0);
+    const me = FC.state.teamId, others = FC.ACTIVE().map(t => t.id).filter(i => i !== me);
+    for (let i = others.length - 1; i > 0; i--) { const j = R(0, i); [others[i], others[j]] = [others[j], others[i]]; }
+    FC.state.league = { round: 0, teams: [me, others[0], others[1], others[2]], pts: z(), gf: z(), ga: z(), w: z(), d: z(), l: z(), p: z(), done: false };
   };
 
   // 라운드별 대진 (0~3팀)
-  FC.ROUNDS = [[[0, 1], [2, 3]], [[0, 2], [1, 3]], [[0, 3], [1, 2]]];
+  FC.rounds = () => { const g = FC.state.league.teams; return [[[g[0], g[1]], [g[2], g[3]]], [[g[0], g[2]], [g[1], g[3]]], [[g[0], g[3]], [g[1], g[2]]]]; };
   FC.recordResult = (a, b, ga, gb) => {
     const L = FC.state.league;
     L.p[a]++; L.p[b]++;
@@ -1751,16 +1823,16 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
 
   function cardHTML(p, o) {
     o = o || {};
-    const r = FC.rarity(FC.ovr(p));
-    const ss = FC.KEYS.map(k => `<div><i>${{ pac: '속도', sho: '슛', pas: '패스', def: '수비', phy: '피지' }[k]}</i>${FC.stat(p, k)}</div>`).join('');
+    const r = FC.pRarity(p);
+    const ss = FC.V41 ? '' : `<div class="ss">${FC.KEYS.map(k => `<div><i>${{ pac: '속도', sho: '슛', pas: '패스', def: '수비', phy: '피지' }[k]}</i>${FC.stat(p, k)}</div>`).join('')}</div>`;
     const pos = o.pos || p.pos;
     const ov = o.ovr != null ? o.ovr : FC.ovr(p);
     const mine = FC.state && FC.state.players.indexOf(p) >= 0;
     const shirt = mine ? myTeam().c1 : '#3a4777';
     return `<div class="card r-${r}${FC.isXmas(p.name) ? ' xm' : ''}${o.cls ? ' ' + o.cls : ''}" data-uid="${p.uid}"${o.attr || ''}>
-      ${p.evo ? `<span class="ev">+${p.evo}</span>` : ''}<div class="o">${ov}</div><div class="p">${pos}</div>
+      ${p.evo ? `<span class="ev">+${p.evo}</span>` : ''}${p.lock && FC.V41 ? '<span class="lk">🔒</span>' : ''}<div class="o">${ov}</div><div class="p">${pos}</div>
       <div class="av">${avatarSVG(p.name, shirt)}</div>
-      <div class="nm">${p.name}</div><div class="ss">${ss}</div></div>`;
+      <div class="nm">${p.name}</div>${ss}</div>`;
   }
   FC.cardHTML = cardHTML;
 
@@ -1768,7 +1840,7 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
   function renderPick() {
     app().innerHTML = `<div class="main pad"><h2>팀을 선택하세요</h2>
       <p style="color:var(--mut);margin:0 0 14px">선택한 팀은 랜덤 선수단으로 시작합니다. 나머지 3팀과 리그를 치릅니다.</p>
-      <div class="pick">${FC.TEAMS.map(t => `<button class="tcard" data-t="${t.id}">${crest(t)}<b>${t.name}</b><span style="color:var(--mut)">${t.tag}</span><span class="chip" style="justify-self:start">팀 평점 ${t.ovr}</span></button>`).join('')}</div><div class="tsub" style="margin-top:20px">제작자 ${FC.STUDIO} · 버전 ${FC.VERSION}</div></div>`;
+      <div class="pick">${FC.ACTIVE().map(t => `<button class="tcard" data-t="${t.id}">${crest(t)}<b>${t.name}</b><span style="color:var(--mut)">${t.tag}</span><span class="chip" style="justify-self:start">팀 평점 ${t.ovr}</span></button>`).join('')}</div><div class="tsub" style="margin-top:20px">제작자 ${FC.STUDIO} · 버전 ${FC.VERSION}</div></div>`;
     app().querySelectorAll('.tcard').forEach(b => b.onclick = () => { FC.newGame(+b.dataset.t); U.tab = 'home'; render(); });
   }
 
@@ -1786,7 +1858,7 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
   /* ---------- 홈 ---------- */
   function standings() {
     const L = FC.state.league;
-    const rows = FC.TEAMS.map(t => ({ t, i: t.id, pts: L.pts[t.id], gd: L.gf[t.id] - L.ga[t.id], gf: L.gf[t.id] }));
+    const rows = L.teams.map(i => FC.TEAMS[i]).map(t => ({ t, i: t.id, pts: L.pts[t.id], gd: L.gf[t.id] - L.ga[t.id], gf: L.gf[t.id] }));
     rows.sort((a, b) => b.pts - a.pts || b.gd - a.gd || b.gf - a.gf);
     return rows;
   }
@@ -1795,12 +1867,12 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
     const rows = standings();
     let fix = '';
     if (L.round < 3) {
-      fix = FC.ROUNDS[L.round].map(([a, b]) => {
+      fix = FC.rounds()[L.round].map(([a, b]) => {
         const mine = a === me || b === me;
         return `<div class="fixture" style="${mine ? 'border:1px solid var(--acc)' : ''}"><span>${FC.TEAMS[a].name}</span><b>vs</b><span>${FC.TEAMS[b].name}</span></div>`;
       }).join('');
     }
-    const opp = L.round < 3 ? FC.ROUNDS[L.round].find(m => m.includes(me)).find(x => x !== me) : null;
+    const opp = L.round < 3 ? FC.rounds()[L.round].find(m => m.includes(me)).find(x => x !== me) : null;
     return `${FC.xmasHTML()}<h2>시즌 ${s.season} · ${L.round < 3 ? `${L.round + 1}라운드` : '종료'}</h2>
       <div class="panel">${L.round < 3 ? `<div class="row"><div class="grow"><div class="tsub">다음 경기</div><div style="font-family:var(--disp);font-size:20px">vs ${FC.TEAMS[opp].name}</div><div class="tsub">상대 오버롤 ${FC.teamStrength(opp)}</div></div>
         <button class="btn big" id="play">경기 시작</button></div>` : `<div class="row"><div class="grow">리그가 끝났습니다.</div><button class="btn big" id="next">다음 시즌</button></div>`}</div>
@@ -1816,7 +1888,7 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
         <label class="grow tsub newonly">리그 난이도<br><select id="optLd"><option value="0">쉬움 (보상 ×0.8)</option><option value="1">보통</option><option value="2">어려움 (보상 ×1.4)</option><option value="3">월드클래스 (보상 ×2)</option></select></label>
         <label class="grow tsub newonly">크리스마스 테마<br><select id="optXm"><option value="auto">자동 (12월)</option><option value="on">항상 켜기</option><option value="off">끄기</option></select></label>
         <label class="grow tsub">경기 시간<br><select id="optLen"><option value="40">빠르게 (전후반 40초)</option><option value="60">보통 (60초)</option><option value="120">길게 (120초)</option></select></label></div></div>
-      <h3>친선 경기</h3><div class="panel"><div class="row">${FC.TEAMS.filter(t => t.id !== me).map(t => `<button class="btn sec fr" data-o="${t.id}">${t.short} 상대</button>`).join('')}
+      <h3>친선 경기</h3><div class="panel"><div class="row">${FC.ACTIVE().filter(t => t.id !== me).map(t => `<button class="btn sec fr" data-o="${t.id}">${t.short} 상대</button>`).join('')}
       <select id="diff" style="background:var(--bg3);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:9px"><option value="0">쉬움</option><option value="1" selected>보통</option><option value="2">어려움</option><option value="3">월드클래스</option></select></div>
       <div class="tsub" style="margin-top:8px">친선 경기는 순위에 반영되지 않고 보상은 절반입니다.</div></div>
       <h3>설정</h3><div class="row"><button class="btn sec" id="notes">업데이트 내역</button><button class="btn sec" id="reset">처음부터 다시 시작</button><button class="btn sec" id="adminbtn">어드민</button></div><div class="tsub" style="margin-top:18px">제작자 ${FC.STUDIO} · 버전 ${FC.VERSION}</div>`;
@@ -1868,7 +1940,7 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
     const xm = $('#optXm'); xm.value = FC.opt.xmas || 'auto'; xm.onchange = () => { FC.opt.xmas = xm.value; FC.saveOpt(); FC.applyTheme(); render(); };
     const p = $('#play');
     if (p) p.onclick = () => {
-      const opp = FC.ROUNDS[s.league.round].find(m => m.includes(s.teamId)).find(x => x !== s.teamId);
+      const opp = FC.rounds()[s.league.round].find(m => m.includes(s.teamId)).find(x => x !== s.teamId);
       FC.startMatch(opp, FC.NEW && FC.opt.ld != null ? FC.opt.ld : 1, true);
     };
     const n = $('#next');
@@ -1909,8 +1981,8 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
     document.querySelectorAll('[data-sort]').forEach(b => b.onclick = () => { U.sortBy = b.dataset.sort; render(); });
     document.querySelectorAll('.slot').forEach(e => e.onclick = () => { const i = +e.dataset.i; U.slot = U.slot === i ? null : i; render(); });
     document.querySelectorAll('.pl').forEach(e => e.onclick = () => {
-      if (U.slot == null) { FC.toast('먼저 경기장에서 교체할 포지션을 누르세요'); return; }
       const uid = +e.dataset.uid, at = s.lineup.indexOf(uid);
+      if (U.slot == null) { if (FC.V41) showPlayer(FC.byUid(uid)); else FC.toast('먼저 경기장에서 교체할 포지션을 누르세요'); return; }
       if (at === U.slot) { U.slot = null; render(); return; }
       if (at >= 0) s.lineup[at] = s.lineup[U.slot];
       s.lineup[U.slot] = uid;
@@ -2218,8 +2290,37 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
   }
 
   /* ---------- 이적시장 ---------- */
+  const SN = { pac: '속도', sho: '슛', pas: '패스', def: '수비', phy: '피지' };
+  const statLine = p => FC.KEYS.map(k => `${SN[k]} ${FC.stat(p, k)}`).join(' · ');
+  // 선수 설명 창: 카드 + 능력치 + 잠금(판매 금지)
+  function showPlayer(p) {
+    const m = document.createElement('div'); m.className = 'modal';
+    const draw = () => {
+      m.innerHTML = `<div class="panel adm pinfo"><div class="evoview">${cardHTML(p)}<div class="bars">
+        <div><b style="font-size:18px">${p.name}</b> <span class="tsub">${p.pos} · ${FC.RAR_LABEL[FC.pRarity(p)]}${p.evo ? ' · 진화 +' + p.evo : ''}</span></div>
+        <div class="tsub">오버롤 <b style="color:var(--fg)">${FC.ovr(p)}</b></div>
+        ${FC.KEYS.map(k => `<div class="bar"><b>${SN[k]}</b><span><i style="width:${FC.stat(p, k)}%"></i></span><b>${FC.stat(p, k)}</b></div>`).join('')}
+        <div class="tsub">판매가 ● ${fmt(FC.sellPrice(p))}${p.lock ? ' · 판매 금지 중' : ''}</div></div></div>
+        <div class="row" style="margin-top:12px"><button class="btn sec" id="plk">${p.lock ? '🔓 판매 금지 해제' : '🔒 판매 금지 설정'}</button><button class="btn" id="pcl">닫기</button></div></div>`;
+      m.querySelector('#plk').onclick = () => { p.lock = !p.lock; FC.save(); draw(); render(); };
+      m.querySelector('#pcl').onclick = () => { m.remove(); };
+    };
+    draw(); document.body.appendChild(m);
+  }
+  FC.showPlayer = showPlayer;
   function mkRow(p, btn) {
-    return `<div class="mk">${cardHTML(p)}<div class="info"><b>${p.name}</b><small>${p.pos} · 오버롤 ${FC.ovr(p)} · ${FC.RAR_LABEL[FC.rarity(FC.ovr(p))]}</small></div>${btn}</div>`;
+    return `<div class="mk">${cardHTML(p)}<div class="info"><b>${p.name}</b><small>${p.pos} · 오버롤 ${FC.ovr(p)} · ${FC.RAR_LABEL[FC.pRarity(p)]}${p.lock ? ' · 🔒' : ''}</small>${FC.V41 ? `<small class="st">${statLine(p)}</small>` : ''}<small hidden></small></div>${btn}</div>`;
+  }
+  // 전체 판매: 선발·판매 금지 선수는 제외, 보유 선수가 16명 밑으로 내려가지 않게 낮은 오버롤부터 판매
+  const bulkList = () => {
+    const s = FC.state, inLine = new Set(s.lineup);
+    const c = s.players.filter(p => !inLine.has(p.uid) && !p.lock).sort((a, b) => FC.ovr(a) - FC.ovr(b));
+    return c.slice(0, Math.max(0, Math.min(c.length, s.players.length - 16)));
+  };
+  function bulkBar() {
+    const l = bulkList(), tot = l.reduce((a, p) => a + FC.sellPrice(p), 0);
+    if (U.bulk) return `<div class="panel bulk"><b>선수 ${l.length}명을 모두 판매할까요?</b><div class="tsub">합계 ● ${fmt(tot)} · 선발·🔒 판매 금지 선수와 최소 16명은 남겨둡니다</div><div class="row" style="margin-top:8px"><button class="btn" id="bulkok" ${l.length ? '' : 'disabled'}>판매 확정</button><button class="btn sec" id="bulkno">취소</button></div></div>`;
+    return `<div class="row" style="margin-bottom:10px"><button class="btn sec" id="bulk" ${l.length ? '' : 'disabled'}>전체 판매 (${l.length}명 · ● ${fmt(tot)})</button></div>`;
   }
   function marketBody() {
     const s = FC.state;
@@ -2228,7 +2329,7 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
     return `<h2>이적시장</h2><div class="chips" style="margin-bottom:12px"><button class="fchip ${U.marketSub === 'buy' ? 'on' : ''}" data-sub="buy">영입</button><button class="fchip ${U.marketSub === 'sell' ? 'on' : ''}" data-sub="sell">방출 (${sellable.length})</button></div>
       ${U.marketSub === 'buy' ? `${s.market.length ? s.market.map(p => mkRow(p, `<button class="btn" data-buy="${p.uid}" ${s.coins >= FC.price(p) ? '' : 'disabled'}>● ${fmt(FC.price(p))}</button>`)).join('') : '<div class="tsub">매물이 없습니다.</div>'}
       <div style="margin-top:12px"><button class="btn sec" id="refresh" ${s.coins >= 1000 ? '' : 'disabled'}>매물 새로고침 ● 1,000</button></div>`
-      : (sellable.length ? sellable.map(p => mkRow(p, `<button class="btn sec" data-sell="${p.uid}">● ${fmt(FC.sellPrice(p))} 판매</button>`)).join('') : '<div class="tsub">선발이 아닌 선수가 없습니다.</div>')}`;
+      : `${FC.V41 ? bulkBar() : ''}${sellable.length ? sellable.map(p => mkRow(p, FC.V41 ? `<div class="sbtn"><button class="btn sec" data-lock="${p.uid}">${p.lock ? '🔓 해제' : '🔒 금지'}</button><button class="btn sec" data-sell="${p.uid}" ${p.lock ? 'disabled' : ''}>● ${fmt(FC.sellPrice(p))} 판매</button></div>` : `<button class="btn sec" data-sell="${p.uid}">● ${fmt(FC.sellPrice(p))} 판매</button>`)).join('') : '<div class="tsub">선발이 아닌 선수가 없습니다.</div>'}`}`;
   }
   function bindMarket() {
     const s = FC.state;
@@ -2244,6 +2345,13 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
       if (s.players.length <= 16) { FC.toast('선수가 16명 이하면 방출할 수 없습니다'); return; }
       s.coins += FC.sellPrice(p); s.players.splice(i, 1); FC.save(); FC.toast(`${p.name} 판매 완료`); render();
     });
+    document.querySelectorAll('[data-lock]').forEach(b => b.onclick = () => { const p = FC.byUid(+b.dataset.lock); if (p) { p.lock = !p.lock; FC.save(); render(); } });
+    if ($('#bulk')) $('#bulk').onclick = () => { U.bulk = true; render(); };
+    if ($('#bulkno')) $('#bulkno').onclick = () => { U.bulk = false; render(); };
+    if ($('#bulkok')) $('#bulkok').onclick = () => {
+      const l = bulkList(), set = new Set(l.map(p => p.uid)), tot = l.reduce((a, p) => a + FC.sellPrice(p), 0);
+      s.players = s.players.filter(p => !set.has(p.uid)); s.coins += tot; U.bulk = false; FC.save(); FC.toast(`${l.length}명 판매 · ● ${fmt(tot)}`); render();
+    };
     const r = $('#refresh');
     if (r) r.onclick = () => { s.coins -= 1000; s.market = FC.genMarket(); FC.save(); render(); };
   }
@@ -2261,10 +2369,32 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
       ${FC.KEYS.map(k => `<div class="bar"><b>${names[k]}</b><span><i style="width:${FC.stat(p, k)}%"></i></span><b>${FC.stat(p, k)}</b></div>`).join('')}
       <div class="tsub">진화할 때마다 모든 능력치와 오버롤이 +2 오릅니다. (최대 10단계, 능력치 상한 99)</div>
       <button class="btn" id="evolve" ${maxed || s.coins < cost ? 'disabled' : ''}>${maxed ? '최대 진화' : `진화 ● ${fmt(cost)} (오버롤 ${FC.ovr(p)} → ${FC.ovr(p) + 2})`}</button></div></div>
-      <h3>선수 선택</h3><div class="plist">${list.map(q => cardHTML(q, { cls: q.uid === p.uid ? 'sel evp' : 'evp' })).join('')}</div>`;
+      <h3>선수 선택</h3><div class="plist">${list.map(q => cardHTML(q, { cls: q.uid === p.uid ? 'sel evp' : 'evp' })).join('')}</div>
+      ${FC.V41 ? eternalHTML() : ''}`;
+  }
+  /* 이터널 교환: 같은 ICON 선수 50장 → 이터널 1장 (오버롤 110~120) */
+  const ETN = 50;
+  function iconGroups() {
+    const s = FC.state, inLine = new Set(s.lineup), g = {};
+    s.players.forEach(p => { if (p.eternal || FC.rarity(FC.ovr(p)) !== 'icon') return; const k = p.name + '|' + p.pos; (g[k] = g[k] || { name: p.name, pos: p.pos, all: [], use: [] }).all.push(p); if (!inLine.has(p.uid) && !p.lock) g[k].use.push(p); });
+    return Object.values(g).sort((a, b) => b.use.length - a.use.length);
+  }
+  function eternalHTML() {
+    const gs = iconGroups();
+    return `<h3>이터널 교환</h3><div class="panel"><div class="tsub" style="margin-bottom:8px">같은 ICON 선수 ${ETN}장을 모으면 <b style="color:var(--fg)">이터널</b> 1장(오버롤 110~120)으로 바꿀 수 있어요. 선발·🔒 판매 금지 선수는 쓰이지 않습니다.</div>
+      ${gs.length ? gs.map(g => `<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)"><div class="grow"><b>${g.name}</b> <span class="tsub">${g.pos}</span><div class="tsub">${g.use.length} / ${ETN}장</div></div><button class="btn ${g.use.length >= ETN ? '' : 'sec'}" data-etn="${g.name}|${g.pos}" ${g.use.length >= ETN ? '' : 'disabled'}>이터널 교환</button></div>`).join('') : '<div class="tsub">가진 ICON 선수가 없어요.</div>'}</div>`;
+  }
+  function doEternal(key) {
+    const g = iconGroups().find(x => x.name + '|' + x.pos === key), s = FC.state;
+    if (!g || g.use.length < ETN) return;
+    const give = g.use.slice().sort((a, b) => a.evo - b.evo).slice(0, ETN), set = new Set(give.map(p => p.uid));
+    s.players = s.players.filter(p => !set.has(p.uid));
+    const e = FC.newPlayer(g.name, g.pos, 110 + Math.floor(Math.random() * 11)); e.eternal = true;
+    s.players.push(e); FC.save(); FC.toast(`${g.name} 이터널 교환 완료! 오버롤 ${FC.ovr(e)}`); render(); showPlayer(e);
   }
   function bindEvo() {
     const s = FC.state;
+    document.querySelectorAll('[data-etn]').forEach(b => b.onclick = () => doEternal(b.dataset.etn));
     document.querySelectorAll('.evp').forEach(e => e.onclick = () => { U.evoUid = +e.dataset.uid; render(); });
     const b = $('#evolve');
     if (b) b.onclick = () => {
@@ -2284,7 +2414,7 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
   FC.render = render;
   FC.crestHTML = crest;
   FC.fmt = fmt;
-  FC.VERSION = FC.NEW ? 'VER 4.0' : 'BETA 0.7';
+  FC.VERSION = FC.NEW ? (FC.V41 ? 'VER 4.1' : 'VER 4.0') : 'BETA 0.7';
   FC.STUDIO = 'LUCKY STUDIO';
 
   /* ---------- 어드민 패널 ---------- */
@@ -2316,13 +2446,14 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
         <h3>선수 강화</h3><div class="row"><button class="btn sec" data-a="evoline">선발 전원 최대 진화</button><button class="btn sec" data-a="evoall">보유 전원 최대 진화</button></div>
         <h3>출시</h3><div class="row"><button class="btn sec" data-a="preview">VER 4.0 미리보기 (새로고침)</button><button class="btn sec" data-a="gateview">카운트다운 화면 보기</button></div>
         <div class="row" style="margin-top:6px"><button class="btn sec" data-a="sim8">⏱ 07:59:52 테스트 (8시 전환)</button><button class="btn sec" data-a="sim12">⏱ 11:59:52 테스트 (12시 오픈)</button><button class="btn sec" data-a="simoff">테스트 해제</button></div>
+        <div class="row" style="margin-top:6px"><button class="btn sec" data-a="sim41a">⏱ 4.1 · 18:24:52 (카운트다운 시작)</button><button class="btn sec" data-a="sim41b">⏱ 4.1 · 18:29:52 (오픈)</button><button class="btn sec" data-a="gate41">4.1 카운트다운 화면 보기</button></div>
         <div class="tsub">테스트는 새로고침 후 8초 뒤에 시간이 넘어가며, 이 탭에서만 적용됩니다. 해제하면 실제 시간으로 돌아옵니다.</div>
         <h3>재화 직접 입력</h3><div class="row"><input id="ac" type="number" min="0" placeholder="코인" style="width:110px"><button class="btn sec" data-a="csetadd">코인 더하기</button><button class="btn sec" data-a="cset">코인 설정</button></div>
         <div class="row" style="margin-top:6px"><input id="af2" type="number" min="0" placeholder="FP" style="width:110px"><button class="btn sec" data-a="fadd">FP 더하기</button><button class="btn sec" data-a="fset">FP 설정</button></div>
         <h3>선수 관리</h3><div class="row"><select id="aown"></select></div>
         <div class="row" style="margin-top:6px"><input id="aov" type="number" min="40" max="125" placeholder="오버롤" style="width:90px"><button class="btn sec" data-a="povr">오버롤 설정</button>
         <input id="aevo" type="number" min="0" max="${FC.EVO_MAX}" placeholder="진화" style="width:80px"><button class="btn sec" data-a="pevo">진화 설정</button><button class="btn sec" data-a="pdel">선수 삭제</button></div>
-        <div class="row" style="margin-top:6px"><select id="acnt"><option>1</option><option>5</option><option>10</option></select><button class="btn sec" data-a="addn">선택 선수 복제 (수량)</button></div>
+        <div class="row" style="margin-top:6px"><select id="acnt"><option>1</option><option>5</option><option>10</option><option>50</option></select><button class="btn sec" data-a="addn">선택 선수 복제 (수량)</button></div>
         <h3>미션 · 보상</h3><div class="row"><button class="btn sec" data-a="mdone">일일 미션 전부 달성</button><button class="btn sec" data-a="mreset">미션 초기화</button><button class="btn sec" data-a="dreset">일일 보상 다시 받기</button><button class="btn sec" data-a="ws">연승 +1</button></div>
         <h3>저장 데이터</h3><div class="row"><button class="btn sec" data-a="exp">저장 코드 만들기</button><button class="btn sec" data-a="imp">저장 코드 불러오기</button></div>
         <textarea id="acode" rows="3" placeholder="저장 코드를 여기에 붙여넣거나 복사하세요" style="width:100%;margin-top:6px;background:var(--bg3);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:11px"></textarea>
@@ -2343,10 +2474,11 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
         else if (a === 'evoline') { s.lineup.forEach(u => { FC.byUid(u).evo = FC.EVO_MAX; }); FC.toast('선발 전원 최대 진화'); }
         else if (a === 'evoall') { s.players.forEach(p => { p.evo = FC.EVO_MAX; }); FC.toast('보유 전원 최대 진화'); }
         else if (a === 'gateview') { FC.showGate(true); return; }
-        else if (a === 'sim8' || a === 'sim12' || a === 'simoff') {
+        else if (a === 'gate41') { FC.showGate41(true); return; }
+        else if (a === 'sim8' || a === 'sim12' || a === 'sim41a' || a === 'sim41b' || a === 'simoff') {
           try {
             if (a === 'simoff') { sessionStorage.removeItem('fc_off'); sessionStorage.removeItem('fc_preview'); }
-            else { sessionStorage.removeItem('fc_preview'); sessionStorage.setItem('fc_off', String((a === 'sim8' ? FC.LEGACY_END : FC.RELEASE) - 8000 - Date.now())); }
+            else { sessionStorage.removeItem('fc_preview'); sessionStorage.setItem('fc_off', String(({ sim8: FC.LEGACY_END, sim12: FC.RELEASE, sim41a: FC.GATE41, sim41b: FC.REL41 })[a] - 8000 - Date.now())); }
           } catch (e) { }
           location.reload(); return;
         }
@@ -2385,6 +2517,14 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
 
   /* ---------- 업데이트 내역 ---------- */
   const NOTES = [
+    ['VER 4.1', '팀·카드·이터널 업데이트', [
+      '신규 팀 13개 추가 (총 17팀): 최예준FC, FC바려나, 현서FC, 야준FC, 변기수FC, 종민FC, 명보짱 하이 나가가스끼, 최이야FC, 케케크롱, 조선인민주의공화국FC, FC포르투, 니콜라 잭슨FC, 리숭뱀FC. 리그는 내 팀 + 랜덤 3팀으로 열리고 시즌마다 상대가 바뀝니다',
+      '선수 카드에서 능력치를 빼고 사진(얼굴)을 크게, 이름·포지션만 보이게 변경. 능력치는 선수를 눌러 나오는 설명 창과 이적시장·진화 화면에서 확인',
+      'ICON 등급 상향: 말디니·베켄바우어·네스타·라모스·비디치·칸나바로·마르셀루·카를루스·알베스·카푸·야야투레·비에이라 (이미 가진 선수도 자동 상향)',
+      '판매 금지(🔒) 설정 추가: 선수 설명 창이나 방출 목록에서 잠그면 판매·전체 판매·이터널 교환에서 제외',
+      '전체 판매 추가: 선발·🔒 선수와 최소 16명을 남기고 한 번에 판매',
+      '이터널 교환 추가: 같은 ICON 선수 50장 → 이터널 1장 (오버롤 110~120). 진화 탭 아래에서 교환'
+    ]],
     ['VER 4.0', '🎄 크리스마스 이벤트', [
       '크리스마스 테마: 로비·팀 선택 화면이 눈 내리는 크리스마스 분위기로 바뀝니다 (12월 자동, 설정에서 켜고 끌 수 있어요)',
       '크리스마스 로딩 화면 추가: 반짝이는 트리와 눈, 진행 바, 게임 팁',
@@ -2441,7 +2581,7 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
   FC.showNotes = () => {
     const m = document.createElement('div');
     m.className = 'modal';
-    m.innerHTML = `<div class="panel adm"><div class="row" style="justify-content:space-between"><h2 style="margin:0">업데이트 내역</h2><button class="btn" id="nclose">확인</button></div>${(FC.NEW ? NOTES : NOTES.filter(n => /^BETA/.test(n[0]))).map(n => `<h3>${n[0]}${n[1] ? ' · ' + n[1] : ''}</h3><ul style="margin:0;padding-left:18px;line-height:1.7">${n[2].map(x => `<li>${x}</li>`).join('')}</ul>`).join('')}
+    m.innerHTML = `<div class="panel adm"><div class="row" style="justify-content:space-between"><h2 style="margin:0">업데이트 내역</h2><button class="btn" id="nclose">확인</button></div>${(FC.NEW ? NOTES.filter(n => FC.V41 || n[0] !== 'VER 4.1') : NOTES.filter(n => /^BETA/.test(n[0]))).map(n => `<h3>${n[0]}${n[1] ? ' · ' + n[1] : ''}</h3><ul style="margin:0;padding-left:18px;line-height:1.7">${n[2].map(x => `<li>${x}</li>`).join('')}</ul>`).join('')}
       <div class="tsub" style="margin-top:14px">제작자 ${FC.STUDIO} · ${FC.VERSION}</div></div>`;
     document.body.appendChild(m);
     $('#nclose').onclick = () => m.remove();
@@ -2474,7 +2614,8 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
   }
 
   const colorDist = (a, b) => { const p = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)); const x = p(a), y = p(b); return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]); };
-  const FORM_OF = { 0: '4-3-3', 1: '4-2-3-1', 2: '4-3-3', 3: '5-3-2' };
+  const FORM_OF = {};
+  { const fl = ['4-3-3', '4-2-3-1', '4-3-3', '5-3-2', '4-4-2', '3-5-2', '4-1-4-1', '4-2-3-1']; for (let i = 0; i < 40; i++) FORM_OF[i] = i < 4 ? ['4-3-3', '4-2-3-1', '4-3-3', '5-3-2'][i] : fl[i % fl.length]; }
 
   function buildLineup(players, lineupUids, fname) {
     const slots = FC.FORMATIONS[fname];
@@ -2913,7 +3054,7 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
     if (cur.isLeague) {
       const L2 = s.league, me = s.teamId;
       FC.recordResult(me, cur.oppId, g, ga);
-      FC.ROUNDS[L2.round].forEach(([a, b]) => {
+      FC.rounds()[L2.round].forEach(([a, b]) => {
         if (a === me || b === me) return;
         const [x, y] = FC.simulate(a, b, FC.teamStrength);
         FC.recordResult(a, b, x, y);
@@ -2922,7 +3063,7 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
       s.market = FC.genMarket();
       if (L2.round >= 3) {
         L2.done = true;
-        const champ = FC.TEAMS.map(t => t.id).sort((a, b) => L2.pts[b] - L2.pts[a] || (L2.gf[b] - L2.ga[b]) - (L2.gf[a] - L2.ga[a]))[0];
+        const champ = L2.teams.slice().sort((a, b) => L2.pts[b] - L2.pts[a] || (L2.gf[b] - L2.ga[b]) - (L2.gf[a] - L2.ga[a]))[0];
         if (champ === me) { s.coins += 30000; s.fp += 300; cur.champ = true; }
       }
     }
@@ -2965,7 +3106,7 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
     if (m === 'off') return false;
     return new Date().getMonth() === 11; // 12월 전체
   };
-  FC.applyTheme = () => { document.body.classList.toggle('fcnew', !!FC.NEW); FC.xmasFlag = FC.xmasOn(); document.body.classList.toggle('xmas', FC.xmasFlag); const c = $('#snowfx'); if (c) c.style.display = FC.xmasFlag ? 'block' : 'none'; };
+  FC.applyTheme = () => { document.body.classList.toggle('fcnew', !!FC.NEW); document.body.classList.toggle('v41', !!FC.V41); FC.xmasFlag = FC.xmasOn(); document.body.classList.toggle('xmas', FC.xmasFlag); const c = $('#snowfx'); if (c) c.style.display = FC.xmasFlag ? 'block' : 'none'; };
 
   /* ---------- 눈 ---------- */
   FC.snowOn = (cv, n) => {
@@ -3090,7 +3231,7 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
       <div class="ldn" style="letter-spacing:.35em">LUCKY STUDIO PRESENTS</div>
       <div class="ldt" style="margin-top:14px">FC 풋볼 리그</div>
       <div class="gcv">VER 4.0</div>
-      <div class="gcs">2026. 12. 12 오후 12시 출시</div>
+      <div class="gcs">2026. 12. 12 오전 11시 출시</div>
       <div class="gct" id="gct">--</div>
       <div class="gcl"><span>🎮 2.0 · 3D 모드, 뽑기 연출</span><span>📋 3.0 · 일일 미션, 월드클래스 난이도</span><span>🎄 4.0 · 크리스마스 이벤트, 세리머니, 추가시간, 신규 선수 38명</span></div>
       <div class="ldtip" style="margin-top:18px">출시 시각이 되면 자동으로 열립니다</div>
@@ -3115,9 +3256,96 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
       el.querySelector('#gok').onclick = go; el.querySelector('#gpw').onkeydown = e => { if (e.key === 'Enter') go(); };
     };
   }
+  /* ---------- VER 4.1 카운트다운 (6시 25분 시작 → 6시 30분 오픈) ---------- */
+  function showGate41(closable) {
+    if (document.querySelector('.g41')) return;
+    const el = document.createElement('div'); el.className = 'g41';
+    el.innerHTML = `<canvas class="g41fx"></canvas>
+      <div class="g41c">
+        <div class="g41top">LUCKY STUDIO PRESENTS</div>
+        <div class="g41ver" data-t="VER 4.1">VER 4.1</div>
+        <div class="g41sub">팀 · 카드 · 이터널 대업데이트</div>
+        <div class="g41time" id="g41t">00:00</div>
+        <div class="g41lbl">오후 6시 30분 오픈</div>
+        <div class="g41chips"><span>⚽ 신규 13팀 · 총 17팀</span><span>👑 ICON 12명 상향</span><span>🌌 이터널 교환</span><span>🔒 판매 금지 · 전체 판매</span></div>
+        <div class="row" style="justify-content:center;margin-top:14px;gap:8px"><button class="btn sec" id="g41snd">🔊 소리 켜기</button>${closable ? '<button class="btn" id="g41x">닫기 (관리자 미리보기)</button>' : '<button class="gadm" id="g41adm">관리자</button>'}</div>
+      </div>
+      <div class="g41big" id="g41big"></div><div class="g41flash" id="g41fl"></div>`;
+    document.body.appendChild(el);
+    const cv = el.querySelector('.g41fx'), c = cv.getContext('2d');
+    const T = el.querySelector('#g41t'), BIG = el.querySelector('#g41big'), FLS = el.querySelector('#g41fl');
+    let alive = true, W = 0, H = 0, ac = null, snd = false, lastSec = -1, opened = false, shock = [], bolts = [], last = performance.now(), nextBolt = 0;
+    const lowQ = FC.low ? .4 : 1;
+    const parts = Array.from({ length: Math.round(90 * lowQ) }, () => ({ x: Math.random(), y: Math.random(), s: .03 + Math.random() * .12, r: 1 + Math.random() * 2.4, h: Math.random() < .5 ? 275 : 190 }));
+    const beep = (f, d, v, type) => { if (!snd) return; try { const o = ac.createOscillator(), g = ac.createGain(); o.type = type || 'square'; o.frequency.value = f; g.gain.setValueAtTime(v || .08, ac.currentTime); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + d); o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + d); } catch (e) { } };
+    const boom = () => { if (!snd) return; try { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(160, ac.currentTime); o.frequency.exponentialRampToValueAtTime(30, ac.currentTime + 1.2); g.gain.setValueAtTime(.35, ac.currentTime); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + 1.4); o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + 1.5); [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => beep(f, .8, .1, 'triangle'), 120 + i * 90)); } catch (e) { } };
+    el.querySelector('#g41snd').onclick = e => { snd = !snd; if (snd) { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); beep(880, .2, .1); } catch (er) { snd = false; } } e.target.textContent = snd ? '🔇 소리 끄기' : '🔊 소리 켜기'; };
+    const stop = () => { alive = false; el.remove(); };
+    if (closable) el.querySelector('#g41x').onclick = stop;
+    else el.querySelector('#g41adm').onclick = () => {
+      if (el.querySelector('#g41pw')) return;
+      const w = document.createElement('div'); w.className = 'row'; w.style.cssText = 'justify-content:center;margin-top:10px';
+      w.innerHTML = '<input id="g41pw" type="password" placeholder="비밀번호" style="width:130px"><button class="btn sec" id="g41ok">입장</button>';
+      el.querySelector('.g41c').appendChild(w);
+      const go = () => { if (FC.adminOK(el.querySelector('#g41pw').value)) preview(); else FC.toast('비밀번호가 틀렸습니다'); };
+      el.querySelector('#g41ok').onclick = go; el.querySelector('#g41pw').onkeydown = e => { if (e.key === 'Enter') go(); };
+    };
+    const bolt = () => { const x0 = Math.random() * W, pts = [[x0, 0]]; let y = 0, x = x0; while (y < H * (.5 + Math.random() * .4)) { y += 30 + Math.random() * 50; x += (Math.random() - .5) * 90; pts.push([x, y]); } bolts.push({ pts, life: .22 }); };
+    const frame = now => {
+      if (!alive) return;
+      const dt = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now;
+      const rem = Math.max(0, FC.REL41 - FC.now()), sec = Math.ceil(rem / 1000), inten = 1 - Math.min(1, rem / 300000);
+      const w = el.clientWidth, h = el.clientHeight;
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      W = w; H = h;
+      // 배경: 어두운 보라 + 맥동 + 회전 광선
+      const g = c.createRadialGradient(w / 2, h * .42, 20, w / 2, h * .42, Math.max(w, h) * .8);
+      g.addColorStop(0, `hsl(${265 - inten * 20},70%,${12 + inten * 14}%)`); g.addColorStop(1, '#03030a');
+      c.fillStyle = g; c.fillRect(0, 0, w, h);
+      c.save(); c.translate(w / 2, h * .42); c.rotate(now / 4000 * (1 + inten * 3));
+      const rays = FC.low ? 8 : 14;
+      for (let i = 0; i < rays; i++) { c.rotate(Math.PI * 2 / rays); c.fillStyle = `rgba(${150 + inten * 100},${100 + inten * 60},255,${.05 + inten * .1})`; c.beginPath(); c.moveTo(0, 0); c.lineTo(-30, Math.max(w, h)); c.lineTo(30, Math.max(w, h)); c.closePath(); c.fill(); }
+      c.restore();
+      // 떠오르는 입자
+      parts.forEach(p => { p.y -= p.s * dt * (1 + inten * 3); if (p.y < -.02) { p.y = 1.02; p.x = Math.random(); } c.fillStyle = `hsla(${p.h},100%,75%,${.35 + inten * .5})`; c.fillRect(p.x * w, p.y * h, p.r, p.r); });
+      // 매초 충격파
+      if (sec !== lastSec) {
+        lastSec = sec; shock.push({ r: 0, a: .8 });
+        if (sec <= 10 && sec > 0) { BIG.textContent = sec; BIG.classList.remove('pop'); void BIG.offsetWidth; BIG.classList.add('pop'); beep(300 + (10 - sec) * 90, .18, .09); FLS.style.opacity = .35; setTimeout(() => FLS.style.opacity = 0, 90); }
+        else if (sec > 10) BIG.textContent = '';
+        if (sec <= 60 && sec > 10 && sec % 10 === 0) beep(520, .12, .06, 'triangle');
+      }
+      shock.forEach(s => { s.r += dt * (260 + inten * 400); s.a -= dt * .8; if (s.a > 0) { c.strokeStyle = `rgba(160,200,255,${s.a * (.3 + inten * .5)})`; c.lineWidth = 2 + inten * 4; c.beginPath(); c.arc(w / 2, h * .42, s.r, 0, 7); c.stroke(); } });
+      shock = shock.filter(s => s.a > 0);
+      // 번개: 가까워질수록 자주
+      nextBolt -= dt; if (nextBolt <= 0 && rem < 120000) { bolt(); nextBolt = Math.max(.25, 3.2 - inten * 3.2) * (.6 + Math.random() * .8) * (FC.low ? 1.8 : 1); }
+      bolts.forEach(b => { b.life -= dt; if (b.life > 0) { c.strokeStyle = `rgba(190,170,255,${b.life * 2.5})`; c.lineWidth = 6; c.beginPath(); b.pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.stroke(); c.strokeStyle = `rgba(255,255,255,${b.life * 4})`; c.lineWidth = 2; c.stroke(); } });
+      bolts = bolts.filter(b => b.life > 0);
+      // 시간 표시 + 흔들림
+      const m = Math.floor(sec / 60), s2 = sec % 60;
+      T.textContent = `${String(m).padStart(2, '0')}:${String(s2).padStart(2, '0')}`;
+      const shake = sec <= 10 ? 7 : sec <= 60 ? 1.5 + inten * 2 : 0;
+      el.querySelector('.g41c').style.transform = shake ? `translate(${(Math.random() - .5) * shake}px,${(Math.random() - .5) * shake}px)` : '';
+      el.classList.toggle('hot', sec <= 60);
+      // 오픈!
+      if (rem <= 0 && !opened) {
+        opened = true; BIG.textContent = 'OPEN!'; BIG.classList.remove('pop'); void BIG.offsetWidth; BIG.classList.add('pop', 'open');
+        FLS.style.transition = 'none'; FLS.style.opacity = 1; setTimeout(() => { FLS.style.transition = 'opacity 1.2s'; FLS.style.opacity = 0; }, 60); boom();
+        if (!closable) setTimeout(() => location.reload(), 1700); else setTimeout(stop, 1700);
+      }
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+  FC.showGate41 = showGate41;
   FC.showGate = showGate;
   FC.gate = cb => {
-    if (FC.NEW) { cb(); return; }                       // 출시 후 (또는 미리보기)
+    if (FC.NEW) {                                       // 4.0 이후
+      if (FC.V41) { cb(); return; }
+      const t = FC.now();
+      if (t >= FC.GATE41) { showGate41(); return; }     // 18:25~18:30 4.1 카운트다운
+      cb(); setTimeout(() => showGate41(), FC.GATE41 - t); return;
+    }
     const now = FC.now();
     if (now >= FC.LEGACY_END) { showGate(); return; }   // 08:00~12:00 카운트다운
     cb();                                               // 옛날 버전으로 플레이
@@ -3125,12 +3353,18 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
   };
 
   /* ---------- 로비 상단 카운트다운 바 (옛날 버전에서만) ---------- */
-  FC.cdbarHTML = () => FC.NEW ? '' : '<div class="cdbar" id="cdbar"></div>';
+  FC.cdbarHTML = () => (FC.NEW && FC.V41) ? '' : '<div class="cdbar" id="cdbar"></div>';
   setInterval(() => {
     const el = document.getElementById('cdbar'); if (!el) return;
+    if (FC.NEW) { // VER 4.1까지 남은 시간 (분·초)
+      const r = FC.REL41 - FC.now(); if (r <= 0) return;
+      const h = Math.floor(r / 36e5), m = Math.floor(r % 36e5 / 6e4), s = Math.floor(r % 6e4 / 1e3);
+      el.classList.add('c41');
+      el.innerHTML = `<span>🎅 VER 4.1 업데이트까지</span><b>${h ? h + '시간 ' : ''}${m}분 ${String(s).padStart(2, '0')}초</b><i>오후 6시 30분 오픈</i>`; return;
+    }
     const r = FC.RELEASE - FC.now(); if (r <= 0) return;
     const p = n => String(n).padStart(2, '0'), d = Math.floor(r / 864e5), h = Math.floor(r % 864e5 / 36e5), m = Math.floor(r % 36e5 / 6e4), s = Math.floor(r % 6e4 / 1e3);
-    el.innerHTML = `<span>🎄 VER 4.0 업데이트까지</span><b>${d > 0 ? 'D-' + d + ' ' : ''}${p(h)}:${p(m)}:${p(s)}</b><i>12/12 낮 12시 오픈</i>`;
+    el.innerHTML = `<span>🎄 VER 4.0 업데이트까지</span><b>${d > 0 ? 'D-' + d + ' ' : ''}${p(h)}:${p(m)}:${p(s)}</b><i>12/12 오전 11시 오픈</i>`;
   }, 250);
 
   /* ---------- 초기화 ---------- */
@@ -3144,5 +3378,6 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
 
 FC.boot();
 </script>
+
 </body>
-  </html>
+</html>
