@@ -410,9 +410,17 @@ body.v41 .card .ss { display: none !important; }
 body.v41 .card .av { flex: 1 1 auto; } body.v41 .card .av svg { height: 112%; margin-bottom: -2px; }
 .card .lk { position: absolute; left: 4px; top: 4px; font-size: 10px; line-height: 1; z-index: 3; }
 .slot .card .lk, .mk .card .lk { font-size: 8px; left: 2px; top: 2px; }
-.r-eternal { background: linear-gradient(120deg, #1b0f3a, #5b2bd6 22%, #19d3ff 42%, #ff5ad9 62%, #ffe36b 80%, #5b2bd6); background-size: 300% 300%; color: #fff; box-shadow: 0 0 20px rgba(120, 90, 255, .75), 0 0 2px #fff inset; animation: etnbg 5s linear infinite; }
-.r-eternal .o, .r-eternal .p, .r-eternal .nm { color: #fff; text-shadow: 0 1px 6px #000a; }
-.r-eternal::after { content: 'ETERNAL'; position: absolute; left: 0; right: 0; top: 36%; text-align: center; font-size: 7px; letter-spacing: .12em; color: #ffffffcc; transform: rotate(-90deg) translateX(-14px); pointer-events: none; }
+.r-eternal { border: 2.5px solid transparent; background: radial-gradient(ellipse at 70% 30%, #3b3b40 0, #17171a 45%, #060607 100%) padding-box, linear-gradient(135deg, #fff1b0, #c8932a 30%, #f9e08a 50%, #9a6a14 75%, #ffe9a0) border-box; color: #f3d98b; box-shadow: 0 0 16px rgba(240, 190, 70, .6), 0 0 0 1px #5a3d08 inset; overflow: visible; }
+.r-eternal::before { content: ''; position: absolute; inset: 2px; border-radius: inherit; pointer-events: none; z-index: 1; border: 1px solid rgba(255, 224, 130, .65); background: linear-gradient(115deg, transparent 40%, rgba(255, 235, 160, .28) 50%, transparent 60%) 0 0 / 250% 100%; animation: etnsh 3.2s linear infinite; }
+@keyframes etnsh { from { background-position: 150% 0; } to { background-position: -100% 0; } }
+.r-eternal .o, .r-eternal .p, .r-eternal .nm { color: #f6dc8c; text-shadow: 0 1px 0 #6b4607, 0 0 8px rgba(255, 210, 90, .55); position: relative; z-index: 2; }
+.r-eternal .o { position: absolute; left: 6px; top: 3px; font-size: 30px; background: linear-gradient(#fff3bd, #d9a73a); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 1px 0 #6b4607); }
+.r-eternal .p { position: absolute; left: 8px; top: 34px; font-size: 11px; }
+.r-eternal .av { margin-left: 34%; width: 66%; z-index: 0; }
+.r-eternal .nm { width: 100%; margin-bottom: 11px; padding-top: 2px; border-top: 1px solid rgba(255, 220, 120, .55); }
+.r-eternal::after { content: '👑'; position: absolute; left: 50%; bottom: -8px; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; background: radial-gradient(#3a2a08, #0b0905); border: 1.5px solid #e8c25a; z-index: 3; pointer-events: none; }
+.card.sm.r-eternal .o, .mk .card.r-eternal .o { font-size: 19px; } .card.sm.r-eternal .p, .mk .card.r-eternal .p { top: 22px; font-size: 8.5px; }
+.slot .card.r-eternal .o { font-size: 16px; left: 3px; top: 2px; } .slot .card.r-eternal .p { top: 19px; left: 4px; font-size: 7px; } .slot .card.r-eternal::after { width: 13px; height: 13px; margin-left: -6px; font-size: 7px; bottom: -5px; }
 @keyframes etnbg { to { background-position: 300% 0; } }
 .pinfo { max-width: 460px; width: calc(100% - 32px); }
 .mk .info small.st { display: block; margin-top: 2px; font-size: 11px; }
@@ -421,28 +429,87 @@ body.v41 .card .av { flex: 1 1 auto; } body.v41 .card .av svg { height: 112%; ma
 .bulk { margin-bottom: 10px; border-color: #ff5d6c; }
 .tcard { min-width: 0; } .tcard b { word-break: keep-all; font-size: 17px; }
 
-/* ===== VER 4.1 카운트다운 (6:25 → 6:30) ===== */
-body:not(.v41) .card .av svg { height: 100%; margin-bottom: 0; }
-.cdbar.c41 { background: linear-gradient(90deg, #5b2bd6, #19a7d3 55%, #c026d3); }
-.g41 { position: fixed; inset: 0; z-index: 600; display: grid; place-items: center; background: #03030a; overflow: hidden; }
-.g41fx { position: absolute; inset: 0; width: 100%; height: 100%; }
-.g41c { position: relative; z-index: 2; text-align: center; padding: 20px; max-width: 520px; width: 100%; }
-.g41top { color: #a9a3d9; letter-spacing: .4em; font-size: 12px; }
-.g41ver { font-family: var(--disp); font-size: clamp(54px, 18vw, 110px); line-height: 1.05; margin: 8px 0 0; color: #fff; position: relative; text-shadow: 0 0 20px #9b6bff, 0 0 60px #6b3bff, 0 0 120px #3b8bff; animation: g41gl 2.6s steps(1) infinite; }
-@keyframes g41gl { 0%, 90%, 100% { transform: none; text-shadow: 0 0 20px #9b6bff, 0 0 60px #6b3bff, 0 0 120px #3b8bff; } 92% { transform: translate(-4px, 1px); text-shadow: 4px 0 #ff2bd6, -4px 0 #19d3ff; } 95% { transform: translate(5px, -1px); text-shadow: -5px 0 #ff2bd6, 5px 0 #19d3ff; } }
-.g41sub { color: #d9d2ff; font-weight: 800; letter-spacing: .12em; margin-top: 2px; }
-.g41time { font-family: var(--disp); font-size: clamp(64px, 24vw, 148px); font-variant-numeric: tabular-nums; margin: 18px 0 6px; color: #fff; letter-spacing: .03em; text-shadow: 0 0 14px #19d3ff, 0 0 44px #19d3ff, 0 0 100px #7b3bff; }
-.g41.hot .g41time { color: #ffdede; text-shadow: 0 0 14px #ff2b5e, 0 0 50px #ff2b5e, 0 0 110px #ff7b3b; animation: g41hb .5s ease-in-out infinite alternate; }
-@keyframes g41hb { to { transform: scale(1.05); } }
-.g41lbl { color: #ffe36b; font-weight: 900; letter-spacing: .2em; font-size: 15px; }
-.g41chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
-.g41chips span { background: #ffffff14; border: 1px solid #ffffff40; border-radius: 99px; padding: 6px 12px; font-size: 12px; color: #e8e4ff; backdrop-filter: none; }
-.g41big { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; font-family: var(--disp); font-size: min(62vw, 70vh); color: #fff; pointer-events: none; opacity: 0; text-shadow: 0 0 40px #ff2b5e, 0 0 140px #ff2b5e; }
-.g41big.pop { animation: g41pop .95s ease-out; }
-.g41big.open { font-size: min(26vw, 40vh); color: #ffe36b; text-shadow: 0 0 40px #ffb300, 0 0 160px #ff5ad9; animation: g41open 1.7s ease-out forwards; }
-@keyframes g41pop { 0% { opacity: .95; transform: scale(2.2); } 55% { opacity: .5; transform: scale(1); } 100% { opacity: 0; transform: scale(.85); } }
-@keyframes g41open { 0% { opacity: 1; transform: scale(3); } 30% { opacity: 1; transform: scale(1); } 100% { opacity: 1; transform: scale(1.08); } }
-.g41flash { position: absolute; inset: 0; z-index: 4; background: #fff; opacity: 0; pointer-events: none; transition: opacity .12s; }
+
+/* ===== VER 8.0 로비 리뉴얼 ===== */
+.tabs { grid-template-columns: repeat(6, 1fr); }
+.tabs button { font-size: 11px; }
+.dot { position: absolute; top: -5px; right: -9px; min-width: 15px; height: 15px; border-radius: 99px; background: var(--bad); color: #fff; font: 800 10px/15px var(--body); text-align: center; text-decoration: none; padding: 0 3px; }
+.tabs button .ic, .tile .ti { position: relative; }
+.lvb { color: var(--acc); }
+.xpbar { height: 5px; border-radius: 9px; background: var(--bg3); overflow: hidden; margin-top: 3px; }
+.xpbar i { display: block; height: 100%; background: linear-gradient(90deg, var(--acc2), var(--acc)); border-radius: 9px; transition: width .5s; }
+.xpbar.big { height: 9px; margin: 6px 0; }
+.shopnav { margin-bottom: 12px; }
+.hero { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 16px; border-radius: 18px; border: 1px solid var(--line); background: radial-gradient(circle at 85% 20%, rgba(255, 207, 63, .22), transparent 55%), linear-gradient(135deg, var(--bg3), var(--bg2)); }
+.hinfo { min-width: 0; flex: 1; }
+.hname { font-family: var(--disp); font-size: 24px; line-height: 1.1; margin: 2px 0 6px; }
+.hlv { display: grid; grid-template-columns: auto 1fr; gap: 0 8px; align-items: center; }
+.hlv b { color: var(--acc); font-family: var(--disp); font-weight: 400; font-size: 18px; }
+.hlv small { grid-column: 2; color: var(--mut); font-size: 10px; margin-top: -2px; }
+.hnext { margin: 8px 0 10px; font-size: 12px; color: var(--mut); }
+.hnext b { color: var(--fg); }
+.hplay { width: 100%; }
+.hcard .card { width: 104px; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+.tile { display: grid; justify-items: center; gap: 2px; padding: 14px 4px 11px; background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; transition: transform .12s, border-color .12s; }
+.tile:hover, .tile:active { transform: translateY(-2px); border-color: var(--acc); }
+.tile .ti { font-size: 26px; line-height: 1.1; }
+.tile b { font-size: 13px; }
+.tile small { color: var(--mut); font-size: 10px; }
+.fm { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font-weight: 800; font-size: 12px; color: #08121a; }
+.fm.W { background: var(--good); } .fm.D { background: #aeb8cc; } .fm.L { background: var(--bad); color: #fff; }
+.ach { padding: 8px 0; border-bottom: 1px solid var(--line); } .ach:last-child { border: 0; } .ach.got { opacity: .6; }
+.coll { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 6px; max-height: 360px; overflow-y: auto; }
+.ctile { display: grid; justify-items: center; padding: 5px 2px; border-radius: 8px; color: #17120a; font-size: 10px; line-height: 1.2; text-align: center; }
+.ctile b { font-family: var(--disp); font-weight: 400; font-size: 16px; } .ctile span { font-weight: 800; font-size: 9px; } .ctile i { font-style: normal; font-weight: 700; word-break: keep-all; }
+.ctile.lock { filter: grayscale(1) brightness(.45); }
+.sgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.sbx { background: var(--bg3); border-radius: 10px; padding: 9px 4px; text-align: center; } .sbx b { display: block; font-size: 14px; } .sbx small { color: var(--mut); font-size: 10px; }
+.nver { margin: 10px 0 8px; max-height: 96px; overflow-y: auto; }
+/* 테마 */
+body.th-gold { --bg: #0b0905; --bg2: #16120a; --bg3: #231b0d; --line: #4b3a14; --acc: #f3c14b; --acc2: #ffe08a; }
+body.th-green { --bg: #07140c; --bg2: #0e2214; --bg3: #153320; --line: #226b3a; --acc: #8dff9a; --acc2: #38d68a; }
+body.th-neon { --bg: #0c0718; --bg2: #160d2c; --bg3: #241446; --line: #5b2bd6; --acc: #ff5ad9; --acc2: #19d3ff; }
+body.th-red { --bg: #150708; --bg2: #240d10; --bg3: #381419; --line: #7a2430; --acc: #ff7b5a; --acc2: #ffcf3f; }
+/* 승부차기 */
+.pkg { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; background: linear-gradient(#0a1a2e, #0d3a1f 60%, #0a2a16); overflow-y: auto; padding: 16px; }
+.pkin { width: min(94vw, 520px); }
+.pkscore { display: grid; gap: 6px; margin: 10px 0; background: #0006; padding: 10px 12px; border-radius: 12px; }
+.pkscore > div { display: flex; align-items: center; gap: 8px; } .pkscore b { width: 38px; } .pkscore span { margin-left: auto; font-family: var(--disp); font-size: 20px; }
+.pd { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 2px solid #ffffff66; } .pd.g { background: var(--good); border-color: var(--good); } .pd.x { background: var(--bad); border-color: var(--bad); }
+.pkmsg { text-align: center; font-weight: 800; min-height: 22px; margin: 6px 0 22px; color: var(--acc); }
+.goal { position: relative; width: 100%; aspect-ratio: 2 / 1; margin-bottom: 70px; border: 5px solid #fff; border-bottom: 0; border-radius: 6px 6px 0 0; background: repeating-linear-gradient(0deg, #ffffff12 0 1px, transparent 1px 14px), repeating-linear-gradient(90deg, #ffffff12 0 1px, transparent 1px 14px), #0006; transition: box-shadow .2s; }
+.goal.flashg { box-shadow: 0 0 40px 8px #35d07f; } .goal.flashs { box-shadow: 0 0 40px 8px #ff5468; }
+.zone { position: absolute; width: 31%; height: 46%; transform: translate(-50%, -50%); border: 2px dashed #ffffff33; border-radius: 10px; }
+.zone.aim { border: 2px solid var(--acc); background: #ffcf3f33; }
+.keeper, .ball { position: absolute; transform: translate(-50%, -50%); font-size: 34px; pointer-events: none; }
+.ball { font-size: 30px; z-index: 2; }
+.meter { height: 16px; border-radius: 9px; position: relative; background: linear-gradient(90deg, #ff5468, #ffcf3f 30%, #35d07f 46%, #35d07f 54%, #ffcf3f 70%, #ff5468); }
+.meter i { position: absolute; top: -4px; width: 6px; height: 24px; margin-left: -3px; background: #fff; border-radius: 3px; box-shadow: 0 0 8px #fff; }
+.pkres { text-align: center; font-family: var(--disp); font-size: 36px; margin: 6px 0 12px; }
+@media (max-width: 380px) { .hero { flex-direction: column-reverse; align-items: stretch; } .hcard { align-self: center; } }
+
+/* ===== VER 8.0 카운트다운 (11:00 → 12:00) ===== */
+.cdbar.c8 { background: linear-gradient(90deg, #5b2bd6, #19a7d3 55%, #c026d3); }
+.g8 { position: fixed; inset: 0; z-index: 600; display: grid; place-items: center; background: #03030a; overflow: hidden; }
+.g8fx { position: absolute; inset: 0; width: 100%; height: 100%; }
+.g8c { position: relative; z-index: 2; text-align: center; padding: 20px; max-width: 520px; width: 100%; }
+.g8top { color: #a9a3d9; letter-spacing: .4em; font-size: 12px; }
+.g8ver { font-family: var(--disp); font-size: clamp(54px, 18vw, 110px); line-height: 1.05; margin: 8px 0 0; color: #fff; text-shadow: 0 0 20px #9b6bff, 0 0 60px #6b3bff, 0 0 120px #3b8bff; animation: g8gl 2.6s steps(1) infinite; }
+@keyframes g8gl { 0%, 90%, 100% { transform: none; text-shadow: 0 0 20px #9b6bff, 0 0 60px #6b3bff, 0 0 120px #3b8bff; } 92% { transform: translate(-4px, 1px); text-shadow: 4px 0 #ff2bd6, -4px 0 #19d3ff; } 95% { transform: translate(5px, -1px); text-shadow: -5px 0 #ff2bd6, 5px 0 #19d3ff; } }
+.g8sub { color: #d9d2ff; font-weight: 800; letter-spacing: .08em; margin-top: 2px; }
+.g8time { font-family: var(--disp); font-size: clamp(44px, 16vw, 110px); font-variant-numeric: tabular-nums; margin: 18px 0 6px; color: #fff; text-shadow: 0 0 14px #19d3ff, 0 0 44px #19d3ff, 0 0 100px #7b3bff; }
+.g8.hot .g8time { color: #ffdede; text-shadow: 0 0 14px #ff2b5e, 0 0 50px #ff2b5e, 0 0 110px #ff7b3b; animation: g8hb .5s ease-in-out infinite alternate; }
+@keyframes g8hb { to { transform: scale(1.05); } }
+.g8lbl { color: #ffe36b; font-weight: 900; letter-spacing: .2em; font-size: 15px; }
+.g8chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
+.g8chips span { background: #ffffff14; border: 1px solid #ffffff40; border-radius: 99px; padding: 6px 12px; font-size: 12px; color: #e8e4ff; }
+.g8big { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; font-family: var(--disp); font-size: min(62vw, 70vh); color: #fff; pointer-events: none; opacity: 0; text-shadow: 0 0 40px #ff2b5e, 0 0 140px #ff2b5e; }
+.g8big.pop { animation: g8pop .95s ease-out; }
+.g8big.open { font-size: min(26vw, 40vh); color: #ffe36b; text-shadow: 0 0 40px #ffb300, 0 0 160px #ff5ad9; animation: g8open 1.7s ease-out forwards; }
+@keyframes g8pop { 0% { opacity: .95; transform: scale(2.2); } 55% { opacity: .5; transform: scale(1); } 100% { opacity: 0; transform: scale(.85); } }
+@keyframes g8open { 0% { opacity: 1; transform: scale(3); } 30% { opacity: 1; transform: scale(1); } 100% { opacity: 1; transform: scale(1.08); } }
+.g8flash { position: absolute; inset: 0; z-index: 4; background: #fff; opacity: 0; pointer-events: none; transition: opacity .12s; }
 
 </style>
 </head>
@@ -452,18 +519,16 @@ body:not(.v41) .card .av svg { height: 100%; margin-bottom: 0; }
 'use strict';
 /* 데이터: 팀, 포메이션, 선수, 팩, 저장 */
 window.FC = window.FC || {};
-/* 출시 일정 (한국 시간): 12/12 08:00부터 카운트다운, 12:00에 VER 4.0 오픈. 그 전에는 옛날 버전(BETA 0.7)으로 동작 */
-FC.LEGACY_END = Date.parse('2026-12-12T08:00:00+09:00');
-FC.RELEASE = Date.parse('2026-12-12T11:00:00+09:00');
+FC.NEW = true; FC.V41 = true; // VER 4.1 정식 출시됨 (시간 제한 없음)
+/* VER 8.0 출시 일정 (한국 시간): 12/19 11:00 카운트다운 화면 시작, 12:00 오픈. 그 전에는 VER 5.0 로비 */
+FC.GATE8 = Date.parse('2026-12-19T11:00:00+09:00');
+FC.REL8 = Date.parse('2026-12-19T12:00:00+09:00');
 FC.clockOff = 0; // 어드민 시계 시뮬레이션용 (세션 동안만 유지)
 try { FC.clockOff = +sessionStorage.getItem('fc_off') || 0; } catch (e) { }
 FC.now = () => Date.now() + FC.clockOff;
-FC.NEW = FC.now() >= FC.RELEASE;
-FC.GATE41 = Date.parse('2026-12-12T18:25:00+09:00'); // VER 4.1 카운트다운 화면 시작
-FC.REL41 = Date.parse('2026-12-12T18:30:00+09:00');  // VER 4.1 오픈
-FC.V41 = FC.now() >= FC.REL41;
-try { if (sessionStorage.getItem('fc_preview') === '1') { FC.NEW = true; FC.V41 = true; } } catch (e) { }
-FC.ACTIVE = () => (FC.V41 ? FC.TEAMS : FC.TEAMS.slice(0, 4)); // 4.1 전에는 기존 4팀만
+FC.V8ON = FC.now() >= FC.REL8;
+try { if (sessionStorage.getItem('fc_preview') === '1') FC.V8ON = true; } catch (e) { }
+FC.ACTIVE = () => FC.TEAMS;
 (function () {
   const FC = window.FC;
   const R = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
@@ -525,12 +590,19 @@ FC.ACTIVE = () => (FC.V41 ? FC.TEAMS : FC.TEAMS.slice(0, 4)); // 4.1 전에는 �
     // VER 3.1 추가 선수
     ['말디니', 'CB', 97], ['베켄바우어', 'CB', 97], ['네스타', 'CB', 96], ['라모스', 'CB', 95], ['반다이크', 'CB', 91],
     ['비디치', 'CB', 94], ['칸나바로', 'CB', 95], ['페페', 'CB', 89], ['그바르디올', 'CB', 88], ['홍명보', 'CB', 87], ['마갈량이스', 'CB', 85],
-    ['카를루스', 'LB', 96], ['마르셀루', 'LB', 94], ['이영표', 'LB', 86], ['아우베르트', 'LB', 80], ['광순이형', 'LB', 87],
-    ['알베스', 'RB', 95], ['카푸', 'RB', 94], ['아놀드', 'RB', 89], ['쿤데', 'RB', 87], ['요렌테', 'RB', 84],
+    ['카를루스', 'LB', 96], ['마르셀루', 'LB', 94], ['이영표', 'LB', 86], ['광순이형', 'LB', 87],
+    ['아우베르트', 'RB', 80], ['잠브로타', 'RB', 83], ['알베스', 'RB', 95], ['카푸', 'RB', 94], ['아놀드', 'RB', 89], ['쿤데', 'RB', 87], ['요렌테', 'RB', 84],
     ['더브라위너', 'CM', 94], ['제라드', 'CM', 92], ['벨링엄', 'CM', 91], ['야야투레', 'CM', 94], ['페드리', 'CM', 90],
     ['발베르데', 'CM', 89], ['유상철', 'CM', 85], ['김영희', 'CM', 70],
     ['로드리', 'CDM', 92], ['비에이라', 'CDM', 94], ['마켈렐레', 'CDM', 86], ['김철수', 'CDM', 70], ['이찬영', 'CDM', 70],
-    ['음바페', 'ST', 94], ['김메시', 'RW', 80], ['호기견', 'CF', 88]
+    ['음바페', 'ST', 94], ['김메시', 'RW', 80], ['호기견', 'CF', 88],
+    // VER 4.2 추가 선수 (ICON: 레들리킹·루시우·이에로·퍼드난드·마테우스·크루이프·앙리·라울·바조·에토)
+    ['레들리 킹', 'CB', 95], ['루시우', 'CB', 94], ['이에로', 'CB', 94], ['퍼드난드', 'CB', 95],
+    ['마르티네스', 'GK', 88], ['요리스', 'GK', 88],
+    ['민준이', 'CM', 80], ['마테우스', 'CM', 95], ['크루이프', 'CM', 97],
+    ['앙리', 'ST', 96], ['민준이누나', 'ST', 78], ['알바레스', 'ST', 85], ['라울', 'ST', 94],
+    ['바조', 'CF', 95], ['에토', 'CF', 94],
+    ['카세미루', 'CDM', 89], ['보비무어', 'CDM', 90], ['캐릭', 'CDM', 86]
   ];
 
   FC.PACKS = [
@@ -653,6 +725,7 @@ FC.ACTIVE = () => (FC.V41 ? FC.TEAMS : FC.TEAMS.slice(0, 4)); // 4.1 전에는 �
       ['pts', 'gf', 'ga', 'w', 'd', 'l', 'p'].forEach(k => { while (L[k].length < N) L[k].push(0); });
       if (!L.teams) L.teams = [s.teamId, ...[0, 1, 2, 3].filter(i => i !== s.teamId)];
     }
+    s.players.forEach(p => { if (p.name === '아우베르트' && p.pos === 'LB') p.pos = 'RB'; });
     if (FC.V41) s.players.forEach(p => { const t = ICONUP[p.name]; if (t && !p.eternal && p.base < t) { const d = t - p.base; p.base = t; Object.keys(p.st).forEach(k => { p.st[k] = clamp(p.st[k] + d, 20, 99); }); } });
   };
   FC.load = () => {
@@ -1060,7 +1133,7 @@ window.FC = window.FC || {};
     this.time += dt;
     const addT = m => m / 45 * this.halfLen;
     if (this.half === 1) {
-      if (this.e1 == null && this.time >= this.halfLen) { this.e1 = FC.NEW ? Math.min(5, 1 + this.goalsH[0]) : 0; if (this.e1) this.events.push({ type: 'added', min: this.e1 }); }
+      if (this.e1 == null && this.time >= this.halfLen) { this.e1 = 1 + Math.floor(Math.random() * 4); if (this.e1) this.events.push({ type: 'added', min: this.e1 }); }
       if (this.e1 != null && this.time >= this.halfLen + addT(this.e1)) {
         this.half = 2; this.h1end = this.time;
         this.events.push({ type: 'half' });
@@ -1069,7 +1142,7 @@ window.FC = window.FC || {};
       }
     } else {
       const rel = this.time - this.h1end;
-      if (this.e2 == null && rel >= this.halfLen) { this.e2 = FC.NEW ? Math.min(5, 1 + this.goalsH[1]) : 0; if (this.e2) this.events.push({ type: 'added', min: this.e2 }); }
+      if (this.e2 == null && rel >= this.halfLen) { this.e2 = 6 + Math.floor(Math.random() * 5); if (this.e2) this.events.push({ type: 'added', min: this.e2 }); }
       if (this.e2 != null && rel >= this.halfLen + addT(this.e2)) {
         this.over = true;
         this.events.push({ type: 'full' });
@@ -1845,14 +1918,27 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
   }
 
   /* ---------- 공통 틀 ---------- */
+  const SHOP = ['pack', 'market', 'evo'];
   function shell(body) {
-    const t = myTeam(), s = FC.state;
-    const tabs = [['home', '홈', '⌂'], ['squad', '스쿼드', '▦'], ['pack', '선수팩', '▣'], ['market', '이적시장', '⇄'], ['evo', '진화', '▲']];
-    app().innerHTML = `<div class="top pad">${crest(t)}<div><div class="tname">${t.name}</div><div class="tsub">팀 오버롤 ${FC.myOvr()} · ${s.formation}</div></div>
+    const t = myTeam(), s = FC.state, V = FC.V8;
+    if (!FC.V8ON) { // VER 5.0 (옛 로비)
+      const ot = [['home', '홈', '⌂'], ['squad', '스쿼드', '▦'], ['pack', '선수팩', '▣'], ['market', '이적시장', '⇄'], ['evo', '진화', '▲']];
+      app().innerHTML = `<div class="top pad">${crest(t)}<div><div class="tname">${t.name}</div><div class="tsub">팀 오버롤 ${FC.myOvr()} · ${s.formation}</div></div>
+        <div class="res"><span class="chip coin">${fmt(s.coins)}</span><span class="chip fp">${fmt(s.fp)}</span></div></div>
+        ${FC.cdbarHTML()}<div class="main pad" id="body">${body}</div>
+        <nav class="tabs" style="grid-template-columns:repeat(5,1fr)">${ot.map(x => `<button data-tab="${x[0]}" class="${U.tab === x[0] ? 'on' : ''}"><span class="ic">${x[2]}</span>${x[1]}</button>`).join('')}</nav>`;
+      app().querySelectorAll('.tabs button').forEach(b => b.onclick = () => { U.tab = b.dataset.tab; U.slot = null; render(); });
+      return;
+    }
+    const tabs = [['home', '홈', '🏠'], ['play', '경기', '⚽'], ['squad', '스쿼드', '👥'], ['pack', '상점', '🛒'], ['quest', '도전', '🏆'], ['more', '더보기', '☰']];
+    const cur = SHOP.indexOf(U.tab) >= 0 ? 'pack' : U.tab, lv = V.level(s), bd = V.badge();
+    const shopNav = SHOP.indexOf(U.tab) >= 0 ? `<div class="chips shopnav">${[['pack', '🎁 선수팩'], ['market', '⇄ 이적시장'], ['evo', '▲ 진화']].map(x => `<button class="fchip ${U.tab === x[0] ? 'on' : ''}" data-shop="${x[0]}">${x[1]}</button>`).join('')}</div>` : '';
+    app().innerHTML = `<div class="top pad">${crest(t)}<div class="grow"><div class="tname">${t.name}</div><div class="tsub"><b class="lvb">LV ${lv.lv}</b> · 팀 ${FC.myOvr()} · ${s.formation}</div><div class="xpbar"><i style="width:${Math.round(lv.pct * 100)}%"></i></div></div>
       <div class="res"><span class="chip coin">${fmt(s.coins)}</span><span class="chip fp">${fmt(s.fp)}</span></div></div>
-      ${FC.cdbarHTML()}<div class="main pad" id="body">${body}</div>
-      <nav class="tabs">${tabs.map(x => `<button data-tab="${x[0]}" class="${U.tab === x[0] ? 'on' : ''}"><span class="ic">${x[2]}</span>${x[1]}</button>`).join('')}</nav>`;
-    app().querySelectorAll('.tabs button').forEach(b => b.onclick = () => { U.tab = b.dataset.tab; U.slot = null; render(); });
+      <div class="main pad" id="body">${shopNav}${body}</div>
+      <nav class="tabs">${tabs.map(x => `<button data-tab="${x[0]}" class="${cur === x[0] ? 'on' : ''}"><span class="ic">${x[2]}${x[0] === 'quest' && bd ? `<u class="dot">${bd}</u>` : ''}</span>${x[1]}</button>`).join('')}</nav>`;
+    app().querySelectorAll('.tabs button').forEach(b => b.onclick = () => { U.tab = (b.dataset.tab === 'pack' && SHOP.indexOf(U.tab) >= 0) ? U.tab : b.dataset.tab; U.slot = null; render(); });
+    app().querySelectorAll('[data-shop]').forEach(b => b.onclick = () => { U.tab = b.dataset.shop; render(); });
   }
 
   /* ---------- 홈 ---------- */
@@ -1862,7 +1948,7 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
     rows.sort((a, b) => b.pts - a.pts || b.gd - a.gd || b.gf - a.gf);
     return rows;
   }
-  function homeBody() {
+  function playBody() {
     const s = FC.state, L = s.league, me = s.teamId;
     const rows = standings();
     let fix = '';
@@ -1873,25 +1959,16 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
       }).join('');
     }
     const opp = L.round < 3 ? FC.rounds()[L.round].find(m => m.includes(me)).find(x => x !== me) : null;
-    return `${FC.xmasHTML()}<h2>시즌 ${s.season} · ${L.round < 3 ? `${L.round + 1}라운드` : '종료'}</h2>
+    return `<h2>시즌 ${s.season} · ${L.round < 3 ? `${L.round + 1}라운드` : '종료'}</h2>
       <div class="panel">${L.round < 3 ? `<div class="row"><div class="grow"><div class="tsub">다음 경기</div><div style="font-family:var(--disp);font-size:20px">vs ${FC.TEAMS[opp].name}</div><div class="tsub">상대 오버롤 ${FC.teamStrength(opp)}</div></div>
         <button class="btn big" id="play">경기 시작</button></div>` : `<div class="row"><div class="grow">리그가 끝났습니다.</div><button class="btn big" id="next">다음 시즌</button></div>`}</div>
       <h3>이번 라운드 대진</h3>${fix || '<div class="tsub">모든 라운드 종료</div>'}
       <h3>리그 순위</h3><div class="panel tbl-wrap"><table class="tbl"><tr><th>팀</th><th>경기</th><th>승</th><th>무</th><th>패</th><th>득실</th><th>승점</th></tr>
       ${rows.map(r => `<tr class="${r.i === me ? 'me' : ''}"><td>${r.t.name}</td><td>${L.p[r.i]}</td><td>${L.w[r.i]}</td><td>${L.d[r.i]}</td><td>${L.l[r.i]}</td><td>${r.gd > 0 ? '+' : ''}${r.gd}</td><td>${r.pts}</td></tr>`).join('')}</table></div>
-      <h3>오늘의 보상</h3>${dailyHTML()}
-      ${FC.NEW ? `<h3>일일 미션</h3>${missionHTML()}` : ''}
-      <h3>경기 설정</h3><div class="panel"><div class="row">
-        <label class="grow tsub newonly">화면<br><select id="optView"><option value="2d">2D 화면</option><option value="3d">3D 화면 (NEW)</option></select></label>
-        <label class="grow tsub newonly">3D 시점<br><select id="optCam"><option value="0">방송 시점</option><option value="1">추격 시점</option><option value="2">탑뷰</option></select></label>
-        <label class="grow tsub">그래픽 품질<br><select id="optGfx"><option value="high">높음</option><option value="low">낮음 (저사양)</option></select></label>
-        <label class="grow tsub newonly">리그 난이도<br><select id="optLd"><option value="0">쉬움 (보상 ×0.8)</option><option value="1">보통</option><option value="2">어려움 (보상 ×1.4)</option><option value="3">월드클래스 (보상 ×2)</option></select></label>
-        <label class="grow tsub newonly">크리스마스 테마<br><select id="optXm"><option value="auto">자동 (12월)</option><option value="on">항상 켜기</option><option value="off">끄기</option></select></label>
-        <label class="grow tsub">경기 시간<br><select id="optLen"><option value="40">빠르게 (전후반 40초)</option><option value="60">보통 (60초)</option><option value="120">길게 (120초)</option></select></label></div></div>
       <h3>친선 경기</h3><div class="panel"><div class="row">${FC.ACTIVE().filter(t => t.id !== me).map(t => `<button class="btn sec fr" data-o="${t.id}">${t.short} 상대</button>`).join('')}
       <select id="diff" style="background:var(--bg3);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:9px"><option value="0">쉬움</option><option value="1" selected>보통</option><option value="2">어려움</option><option value="3">월드클래스</option></select></div>
       <div class="tsub" style="margin-top:8px">친선 경기는 순위에 반영되지 않고 보상은 절반입니다.</div></div>
-      <h3>설정</h3><div class="row"><button class="btn sec" id="notes">업데이트 내역</button><button class="btn sec" id="reset">처음부터 다시 시작</button><button class="btn sec" id="adminbtn">어드민</button></div><div class="tsub" style="margin-top:18px">제작자 ${FC.STUDIO} · 버전 ${FC.VERSION}</div>`;
+      ${FC.V8ON ? `<h3>미니게임</h3><div class="panel"><div class="row"><div class="grow"><b>🥅 승부차기</b><div class="tsub">5번씩 번갈아 차는 승부차기. 이기면 코인 + FP!</div></div><button class="btn" id="pkbtn">도전</button></div></div>` : ''}`;
   }
   const MIS = [
     { k: 'matches', t: '경기 2번 하기', n: 2, coin: 4000, fp: 20 },
@@ -1920,7 +1997,10 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
       <button class="btn" id="daily" ${ok ? '' : 'disabled'}>${ok ? '받기' : '내일 다시'}</button></div></div>`;
   }
   function bindHome() {
-    const s = FC.state;
+    const s = FC.state, $ = q => document.querySelector(q) || {};
+    document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { const g = b.dataset.go; if (g === 'notes') FC.showNotes(); else if (g === 'pk') FC.V8.penalty(render); else { U.tab = g; render(); } });
+    const pkb = document.getElementById('pkbtn'); if (pkb) pkb.onclick = () => FC.V8.penalty(render);
+    FC.V8.bindMore(render);
     const bind = (id, key, num) => { const e = $(id); e.value = String(FC.opt[key]); e.onchange = () => { FC.opt[key] = num ? +e.value : e.value; FC.saveOpt(); }; };
     bind('#optView', 'view'); bind('#optCam', 'cam', true); bind('#optLen', 'len', true);
     $('#optGfx').value = FC.low ? 'low' : 'high'; $('#optGfx').onchange = e => FC.setLow(e.target.value === 'low', false);
@@ -2372,8 +2452,8 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
       <h3>선수 선택</h3><div class="plist">${list.map(q => cardHTML(q, { cls: q.uid === p.uid ? 'sel evp' : 'evp' })).join('')}</div>
       ${FC.V41 ? eternalHTML() : ''}`;
   }
-  /* 이터널 교환: 같은 ICON 선수 50장 → 이터널 1장 (오버롤 110~120) */
-  const ETN = 50;
+  /* 이터널 교환: 같은 ICON 선수 67장 → 이터널 1장 (오버롤 110~120) */
+  const ETN = 67;
   function iconGroups() {
     const s = FC.state, inLine = new Set(s.lineup), g = {};
     s.players.forEach(p => { if (p.eternal || FC.rarity(FC.ovr(p)) !== 'icon') return; const k = p.name + '|' + p.pos; (g[k] = g[k] || { name: p.name, pos: p.pos, all: [], use: [] }).all.push(p); if (!inLine.has(p.uid) && !p.lock) g[k].use.push(p); });
@@ -2407,14 +2487,17 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
   /* ---------- 라우터 ---------- */
   function render() {
     if (!FC.state) { renderPick(); return; }
-    const body = { home: homeBody, squad: squadBody, pack: packBody, market: marketBody, evo: evoBody }[U.tab]();
+    if (!FC.V8ON && ['play', 'quest', 'more'].indexOf(U.tab) >= 0) U.tab = 'home';
+    const body = { home: FC.V8ON ? FC.V8.homeBody : () => FC.xmasHTML() + playBody() + `<h3>오늘의 보상</h3>${dailyHTML()}<h3>일일 미션</h3>${missionHTML()}` + FC.V8.settingsHTML(), play: playBody, squad: squadBody, pack: packBody, market: marketBody, evo: evoBody, quest: FC.V8.questBody, more: FC.V8.moreBody }[U.tab]();
     shell(body);
-    ({ home: bindHome, squad: bindSquad, pack: bindPack, market: bindMarket, evo: bindEvo })[U.tab]();
+    ({ home: bindHome, play: bindHome, more: bindHome, quest: bindHome, squad: bindSquad, pack: bindPack, market: bindMarket, evo: bindEvo })[U.tab]();
+    if (U.tab === 'quest') FC.V8.bindQuest(render);
   }
   FC.render = render;
   FC.crestHTML = crest;
   FC.fmt = fmt;
-  FC.VERSION = FC.NEW ? (FC.V41 ? 'VER 4.1' : 'VER 4.0') : 'BETA 0.7';
+  FC.VERSION = FC.V8ON ? 'VER 8.0' : 'VER 5.0';
+  FC.UIX = { MIS, cardHTML, dailyHTML, missionHTML, standings, myTeam, crest, nextOpp: () => { const L = FC.state.league, me = FC.state.teamId; return L.round < 3 ? FC.rounds()[L.round].find(m => m.includes(me)).find(x => x !== me) : null; }, go: t => { U.tab = t; render(); } };
   FC.STUDIO = 'LUCKY STUDIO';
 
   /* ---------- 어드민 패널 ---------- */
@@ -2443,11 +2526,10 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
         <div class="tsub" id="astat">코인 ${fmt(s.coins)} · FP ${fmt(s.fp)} · 보유 선수 ${s.players.length}명</div>
         <h3>재화</h3><div class="row"><button class="btn sec" data-a="coin1">코인 +100,000</button><button class="btn sec" data-a="coin2">코인 +1,000,000</button><button class="btn sec" data-a="fp">FP +1,000</button></div>
         <h3>선수 추가</h3><div class="row"><select id="asel">${opts}</select><button class="btn sec" data-a="add">추가</button><button class="btn sec" data-a="addall">전체 선수 추가</button></div>
+        <h3>출시 (VER 8.0)</h3><div class="row"><button class="btn sec" data-a="gate8">카운트다운 화면 보기</button><button class="btn sec" data-a="preview">VER 8.0 미리보기 (새로고침)</button></div>
+        <div class="row" style="margin-top:6px"><button class="btn sec" data-a="sim10">⏱ 10:59:52 테스트 (11시 카운트다운 시작)</button><button class="btn sec" data-a="sim11">⏱ 11:59:52 테스트 (12시 오픈)</button><button class="btn sec" data-a="simoff">테스트 해제</button></div>
+        <div class="tsub">테스트는 새로고침 후 8초 뒤에 시간이 맞춰집니다.</div>
         <h3>선수 강화</h3><div class="row"><button class="btn sec" data-a="evoline">선발 전원 최대 진화</button><button class="btn sec" data-a="evoall">보유 전원 최대 진화</button></div>
-        <h3>출시</h3><div class="row"><button class="btn sec" data-a="preview">VER 4.0 미리보기 (새로고침)</button><button class="btn sec" data-a="gateview">카운트다운 화면 보기</button></div>
-        <div class="row" style="margin-top:6px"><button class="btn sec" data-a="sim8">⏱ 07:59:52 테스트 (8시 전환)</button><button class="btn sec" data-a="sim12">⏱ 11:59:52 테스트 (12시 오픈)</button><button class="btn sec" data-a="simoff">테스트 해제</button></div>
-        <div class="row" style="margin-top:6px"><button class="btn sec" data-a="sim41a">⏱ 4.1 · 18:24:52 (카운트다운 시작)</button><button class="btn sec" data-a="sim41b">⏱ 4.1 · 18:29:52 (오픈)</button><button class="btn sec" data-a="gate41">4.1 카운트다운 화면 보기</button></div>
-        <div class="tsub">테스트는 새로고침 후 8초 뒤에 시간이 넘어가며, 이 탭에서만 적용됩니다. 해제하면 실제 시간으로 돌아옵니다.</div>
         <h3>재화 직접 입력</h3><div class="row"><input id="ac" type="number" min="0" placeholder="코인" style="width:110px"><button class="btn sec" data-a="csetadd">코인 더하기</button><button class="btn sec" data-a="cset">코인 설정</button></div>
         <div class="row" style="margin-top:6px"><input id="af2" type="number" min="0" placeholder="FP" style="width:110px"><button class="btn sec" data-a="fadd">FP 더하기</button><button class="btn sec" data-a="fset">FP 설정</button></div>
         <h3>선수 관리</h3><div class="row"><select id="aown"></select></div>
@@ -2473,12 +2555,11 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
         else if (a === 'addall') { FC.POOL.forEach(e => s.players.push(FC.poolPlayer(e))); FC.toast('전체 선수 추가 완료'); }
         else if (a === 'evoline') { s.lineup.forEach(u => { FC.byUid(u).evo = FC.EVO_MAX; }); FC.toast('선발 전원 최대 진화'); }
         else if (a === 'evoall') { s.players.forEach(p => { p.evo = FC.EVO_MAX; }); FC.toast('보유 전원 최대 진화'); }
-        else if (a === 'gateview') { FC.showGate(true); return; }
-        else if (a === 'gate41') { FC.showGate41(true); return; }
-        else if (a === 'sim8' || a === 'sim12' || a === 'sim41a' || a === 'sim41b' || a === 'simoff') {
+        else if (a === 'gate8') { FC.showGate8(true); return; }
+        else if (a === 'sim10' || a === 'sim11' || a === 'simoff') {
           try {
             if (a === 'simoff') { sessionStorage.removeItem('fc_off'); sessionStorage.removeItem('fc_preview'); }
-            else { sessionStorage.removeItem('fc_preview'); sessionStorage.setItem('fc_off', String(({ sim8: FC.LEGACY_END, sim12: FC.RELEASE, sim41a: FC.GATE41, sim41b: FC.REL41 })[a] - 8000 - Date.now())); }
+            else { sessionStorage.removeItem('fc_preview'); sessionStorage.setItem('fc_off', String((a === 'sim10' ? FC.GATE8 : FC.REL8) - 8000 - Date.now())); }
           } catch (e) { }
           location.reload(); return;
         }
@@ -2517,13 +2598,33 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
 
   /* ---------- 업데이트 내역 ---------- */
   const NOTES = [
+    ['VER 8.0', '🔥 초대규모 업데이트 — 로비 전체 리뉴얼', [
+      '로비 전체 리뉴얼: 홈 / 경기 / 스쿼드 / 상점 / 도전 / 더보기 6개 탭으로 개편',
+      '새 홈 화면: 대표 선수 카드, 감독 레벨·경험치 바, 최근 5경기 폼, 바로가기 타일, 오늘의 보상',
+      '감독 레벨 시스템: 경기마다 경험치를 얻고 레벨업하면 코인·FP 보상 (레벨업 연출)',
+      '업적 시스템: 승리·골·연승·클린시트·보유 선수·리그 우승 등 18종 업적과 보상',
+      '선수 도감: 모든 선수를 모으면 25/50/75/100% 달성 보상',
+      '미니게임 승부차기 추가: 파워 게이지로 슛하고, 키퍼로 막기 (최대 5번 + 서든데스)',
+      '전적 기록: 경기·승무패·득실·최다 연승·클린시트를 더보기에서 확인',
+      '로비 테마 5종: 기본 / 블랙골드 / 그린 / 퍼플 네온 / 레드',
+      '업데이트 내역을 버전 버튼(8.0, 5.0, 4.1 ...)으로 골라서 볼 수 있게 변경',
+      '상점 탭에 선수팩·이적시장·진화를 묶고 위 버튼으로 전환',
+      '이전 4.2 업데이트는 VER 5.0으로 표기가 바뀌었습니다'
+    ]],
+    ['VER 5.0', '신규 선수 · 이터널 카드 디자인', [
+      '신규 선수 추가: 레들리 킹·루시우·이에로·퍼드난드(CB), 마테우스·크루이프(CM), 앙리·라울(ST), 바조·에토(CF)는 ICON 등급, 그 외 마르티네스·요리스(GK), 민준이(CM), 민준이누나·알바레스(ST), 카세미루·보비무어·캐릭(CDM), 잠브로타(RB)',
+      '아우베르트의 포지션이 RB로 변경되었습니다',
+      '이터널 카드 디자인이 블랙 마블 + 골드 프레임으로 바뀌었습니다',
+      '추가시간이 랜덤이 됩니다 (전반 1~4분 / 후반 6~10분)',
+      '이터널 교환에 필요한 ICON 선수가 67장으로 변경되었습니다 (이터널 선수는 팩에서 나오지 않습니다)'
+    ]],
     ['VER 4.1', '팀·카드·이터널 업데이트', [
       '신규 팀 13개 추가 (총 17팀): 최예준FC, FC바려나, 현서FC, 야준FC, 변기수FC, 종민FC, 명보짱 하이 나가가스끼, 최이야FC, 케케크롱, 조선인민주의공화국FC, FC포르투, 니콜라 잭슨FC, 리숭뱀FC. 리그는 내 팀 + 랜덤 3팀으로 열리고 시즌마다 상대가 바뀝니다',
       '선수 카드에서 능력치를 빼고 사진(얼굴)을 크게, 이름·포지션만 보이게 변경. 능력치는 선수를 눌러 나오는 설명 창과 이적시장·진화 화면에서 확인',
       'ICON 등급 상향: 말디니·베켄바우어·네스타·라모스·비디치·칸나바로·마르셀루·카를루스·알베스·카푸·야야투레·비에이라 (이미 가진 선수도 자동 상향)',
       '판매 금지(🔒) 설정 추가: 선수 설명 창이나 방출 목록에서 잠그면 판매·전체 판매·이터널 교환에서 제외',
       '전체 판매 추가: 선발·🔒 선수와 최소 16명을 남기고 한 번에 판매',
-      '이터널 교환 추가: 같은 ICON 선수 50장 → 이터널 1장 (오버롤 110~120). 진화 탭 아래에서 교환'
+      '이터널 교환 추가: 같은 ICON 선수 67장 → 이터널 1장 (오버롤 110~120). 진화 탭 아래에서 교환'
     ]],
     ['VER 4.0', '🎄 크리스마스 이벤트', [
       '크리스마스 테마: 로비·팀 선택 화면이 눈 내리는 크리스마스 분위기로 바뀝니다 (12월 자동, 설정에서 켜고 끌 수 있어요)',
@@ -2578,14 +2679,7 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
     ['BETA 0.6', '', ['패스 미스 수정 (짧은 패스 성공률 45% → 93%)', '슬라이딩 태클 추가', '선수 그래픽·얼굴 아바타 추가']],
     ['BETA 0.5', '', ['4팀 리그, 선수팩, 이적시장, 진화, 포메이션 첫 공개']]
   ];
-  FC.showNotes = () => {
-    const m = document.createElement('div');
-    m.className = 'modal';
-    m.innerHTML = `<div class="panel adm"><div class="row" style="justify-content:space-between"><h2 style="margin:0">업데이트 내역</h2><button class="btn" id="nclose">확인</button></div>${(FC.NEW ? NOTES.filter(n => FC.V41 || n[0] !== 'VER 4.1') : NOTES.filter(n => /^BETA/.test(n[0]))).map(n => `<h3>${n[0]}${n[1] ? ' · ' + n[1] : ''}</h3><ul style="margin:0;padding-left:18px;line-height:1.7">${n[2].map(x => `<li>${x}</li>`).join('')}</ul>`).join('')}
-      <div class="tsub" style="margin-top:14px">제작자 ${FC.STUDIO} · ${FC.VERSION}</div></div>`;
-    document.body.appendChild(m);
-    $('#nclose').onclick = () => m.remove();
-  };
+  FC.NOTES = NOTES.filter(n => FC.V8ON || n[0] !== 'VER 8.0');
   FC.boot = () => {
     FC.loadOpt(); if (!FC.NEW) FC.opt.view = '2d'; FC.load(); FC.xmasInit(); render();
     FC.gate(() => FC.loading(1900, () => { if (FC.opt.seen !== FC.VERSION) { FC.opt.seen = FC.VERSION; FC.saveOpt(); FC.showNotes(); } }));
@@ -3051,6 +3145,7 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
     const xb = FC.xmasFlag ? Math.floor(coin * .5) : 0; coin += xb + sb; cur.bonus = { dm, sb, xb, streak: s.wstreak };
     if (FC.NEW) { const mi = FC.mis(); mi.matches++; mi.goals += g; if (res === 'win') mi.wins++; mi.tackles += cur.stats.steals[0] || 0; }
     s.coins += coin; s.fp += fp;
+    cur.xp = FC.V8.onMatch({ res, g, ga, isLeague: cur.isLeague, diff: cur.diff });
     if (cur.isLeague) {
       const L2 = s.league, me = s.teamId;
       FC.recordResult(me, cur.oppId, g, ga);
@@ -3064,7 +3159,7 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
       if (L2.round >= 3) {
         L2.done = true;
         const champ = L2.teams.slice().sort((a, b) => L2.pts[b] - L2.pts[a] || (L2.gf[b] - L2.ga[b]) - (L2.gf[a] - L2.ga[a]))[0];
-        if (champ === me) { s.coins += 30000; s.fp += 300; cur.champ = true; }
+        if (champ === me) { s.coins += 30000; s.fp += 300; cur.champ = true; s.titles = (s.titles || 0) + 1; }
       }
     }
     FC.save();
@@ -3076,6 +3171,7 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
       <div class="stats-row"><div>${st.shots[0]}</div><div>슈팅</div><div>${st.shots[1]}</div><div>${st.steals[0]}</div><div>태클 성공</div><div>${st.steals[1]}</div><div>${st.saves[0]}</div><div>선방</div><div>${st.saves[1]}</div></div>
       <div class="row" style="justify-content:center"><span class="chip coin">+${FC.fmt(coin + (cur.champ ? 30000 : 0))}</span><span class="chip fp">+${fp + (cur.champ ? 300 : 0)}</span></div>
       ${cur.bonus && (cur.bonus.dm !== 1 || cur.bonus.sb || cur.bonus.xb) ? `<div class="tsub">${cur.bonus.xb ? '🎄 크리스마스 보너스 ×1.5 ' : ''}${cur.bonus.dm !== 1 ? `난이도 보상 ×${cur.bonus.dm}` : ''}${cur.bonus.sb ? ` · ${cur.bonus.streak}연승 보너스 +${FC.fmt(cur.bonus.sb)}` : ''}</div>` : ''}
+      ${cur.xp.gain ? `<div class="tsub" style="color:var(--acc2)">⭐ 감독 경험치 +${cur.xp.gain} XP${cur.xp.ups.length ? ` · 🎉 레벨 ${cur.xp.ups[cur.xp.ups.length - 1]} 달성! (+${FC.fmt(cur.xp.coin)} / ◆${cur.xp.fp})` : ''}</div>` : ''}
       ${cur.champ ? '<div style="color:var(--acc);font-weight:800">🏆 리그 우승 보너스 포함!</div>' : ''}
       <button class="btn big" id="exit">로비로</button>`;
     $('#match .stage').appendChild(ov);
@@ -3219,115 +3315,73 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
     FC.loading(1100, () => { busy = false; sm.apply(null, a); });
   };
 
-  /* ---------- 출시 카운트다운 ----------
-     ~12/12 07:59 옛날 버전(BETA 0.7) 플레이 / 08:00~11:59 카운트다운 / 12:00 VER 4.0 자동 오픈(새로고침) */
-  const RELEASE = FC.RELEASE;
+  /* ---------- VER 8.0 출시 카운트다운 (11:00 시작 → 12:00 오픈) ---------- */
   const preview = () => { try { sessionStorage.setItem('fc_preview', '1'); } catch (e) { } location.reload(); };
-  function showGate(closable) {
-    if (document.querySelector('.gatecd')) return;
-    const el = document.createElement('div');
-    el.className = 'gatecd';
-    el.innerHTML = `<canvas class="ldsnow"></canvas><div class="ldbox">
-      <div class="ldn" style="letter-spacing:.35em">LUCKY STUDIO PRESENTS</div>
-      <div class="ldt" style="margin-top:14px">FC 풋볼 리그</div>
-      <div class="gcv">VER 4.0</div>
-      <div class="gcs">2026. 12. 12 오전 11시 출시</div>
-      <div class="gct" id="gct">--</div>
-      <div class="gcl"><span>🎮 2.0 · 3D 모드, 뽑기 연출</span><span>📋 3.0 · 일일 미션, 월드클래스 난이도</span><span>🎄 4.0 · 크리스마스 이벤트, 세리머니, 추가시간, 신규 선수 38명</span></div>
-      <div class="ldtip" style="margin-top:18px">출시 시각이 되면 자동으로 열립니다</div>
-      ${closable ? '<button class="btn" id="gclose" style="margin-top:16px">닫기 (관리자 미리보기)</button>' : '<button class="gadm" id="gadm">관리자</button>'}</div>`;
-    document.body.appendChild(el);
-    FC.snowOn(el.querySelector('.ldsnow'), 100);
-    const pad = n => String(n).padStart(2, '0');
-    const tick = () => {
-      const r = RELEASE - FC.now();
-      if (r <= 0) { clearInterval(iv); location.reload(); return; }
-      const d = Math.floor(r / 864e5), h = Math.floor(r % 864e5 / 36e5), m = Math.floor(r % 36e5 / 6e4), s = Math.floor(r % 6e4 / 1e3);
-      el.querySelector('#gct').innerHTML = `<b>D-${d}</b> ${pad(h)}:${pad(m)}:${pad(s)}`;
-    };
-    const iv = setInterval(tick, 250); tick();
-    if (closable) el.querySelector('#gclose').onclick = () => { clearInterval(iv); el.remove(); };
-    else el.querySelector('#gadm').onclick = () => {
-      if (el.querySelector('#gpw')) return;
-      const w = document.createElement('div'); w.className = 'row'; w.style.cssText = 'justify-content:center;margin-top:10px';
-      w.innerHTML = '<input id="gpw" type="password" placeholder="비밀번호" style="width:130px"><button class="btn sec" id="gok">입장</button>';
-      el.querySelector('.ldbox').appendChild(w);
-      const go = () => { if (FC.adminOK(el.querySelector('#gpw').value)) preview(); else FC.toast('비밀번호가 틀렸습니다'); };
-      el.querySelector('#gok').onclick = go; el.querySelector('#gpw').onkeydown = e => { if (e.key === 'Enter') go(); };
-    };
-  }
-  /* ---------- VER 4.1 카운트다운 (6시 25분 시작 → 6시 30분 오픈) ---------- */
-  function showGate41(closable) {
-    if (document.querySelector('.g41')) return;
-    const el = document.createElement('div'); el.className = 'g41';
-    el.innerHTML = `<canvas class="g41fx"></canvas>
-      <div class="g41c">
-        <div class="g41top">LUCKY STUDIO PRESENTS</div>
-        <div class="g41ver" data-t="VER 4.1">VER 4.1</div>
-        <div class="g41sub">팀 · 카드 · 이터널 대업데이트</div>
-        <div class="g41time" id="g41t">00:00</div>
-        <div class="g41lbl">오후 6시 30분 오픈</div>
-        <div class="g41chips"><span>⚽ 신규 13팀 · 총 17팀</span><span>👑 ICON 12명 상향</span><span>🌌 이터널 교환</span><span>🔒 판매 금지 · 전체 판매</span></div>
-        <div class="row" style="justify-content:center;margin-top:14px;gap:8px"><button class="btn sec" id="g41snd">🔊 소리 켜기</button>${closable ? '<button class="btn" id="g41x">닫기 (관리자 미리보기)</button>' : '<button class="gadm" id="g41adm">관리자</button>'}</div>
+  function showGate8(closable) {
+    if (document.querySelector('.g8')) return;
+    const el = document.createElement('div'); el.className = 'g8';
+    el.innerHTML = `<canvas class="g8fx"></canvas>
+      <div class="g8c">
+        <div class="g8top">LUCKY STUDIO PRESENTS</div>
+        <div class="g8ver">VER 8.0</div>
+        <div class="g8sub">로비 전면 리뉴얼 · 초대규모 업데이트</div>
+        <div class="g8time" id="g8t">00:00:00</div>
+        <div class="g8lbl">12월 19일 낮 12시 오픈</div>
+        <div class="g8chips"><span>🏠 새 로비 · 6개 탭</span><span>⭐ 감독 레벨</span><span>🏆 업적 18종</span><span>📖 선수 도감</span><span>🥅 승부차기</span><span>🎨 테마 5종</span></div>
+        <div class="row" style="justify-content:center;margin-top:14px;gap:8px"><button class="btn sec" id="g8snd">🔊 소리 켜기</button>${closable ? '<button class="btn" id="g8x">닫기 (관리자 미리보기)</button>' : '<button class="gadm" id="g8adm">관리자</button>'}</div>
       </div>
-      <div class="g41big" id="g41big"></div><div class="g41flash" id="g41fl"></div>`;
+      <div class="g8big" id="g8big"></div><div class="g8flash" id="g8fl"></div>`;
     document.body.appendChild(el);
-    const cv = el.querySelector('.g41fx'), c = cv.getContext('2d');
-    const T = el.querySelector('#g41t'), BIG = el.querySelector('#g41big'), FLS = el.querySelector('#g41fl');
+    const cv = el.querySelector('.g8fx'), c = cv.getContext('2d');
+    const T = el.querySelector('#g8t'), BIG = el.querySelector('#g8big'), FLS = el.querySelector('#g8fl');
     let alive = true, W = 0, H = 0, ac = null, snd = false, lastSec = -1, opened = false, shock = [], bolts = [], last = performance.now(), nextBolt = 0;
     const lowQ = FC.low ? .4 : 1;
     const parts = Array.from({ length: Math.round(90 * lowQ) }, () => ({ x: Math.random(), y: Math.random(), s: .03 + Math.random() * .12, r: 1 + Math.random() * 2.4, h: Math.random() < .5 ? 275 : 190 }));
     const beep = (f, d, v, type) => { if (!snd) return; try { const o = ac.createOscillator(), g = ac.createGain(); o.type = type || 'square'; o.frequency.value = f; g.gain.setValueAtTime(v || .08, ac.currentTime); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + d); o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + d); } catch (e) { } };
     const boom = () => { if (!snd) return; try { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(160, ac.currentTime); o.frequency.exponentialRampToValueAtTime(30, ac.currentTime + 1.2); g.gain.setValueAtTime(.35, ac.currentTime); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + 1.4); o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + 1.5); [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => beep(f, .8, .1, 'triangle'), 120 + i * 90)); } catch (e) { } };
-    el.querySelector('#g41snd').onclick = e => { snd = !snd; if (snd) { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); beep(880, .2, .1); } catch (er) { snd = false; } } e.target.textContent = snd ? '🔇 소리 끄기' : '🔊 소리 켜기'; };
+    el.querySelector('#g8snd').onclick = e => { snd = !snd; if (snd) { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); beep(880, .2, .1); } catch (er) { snd = false; } } e.target.textContent = snd ? '🔇 소리 끄기' : '🔊 소리 켜기'; };
     const stop = () => { alive = false; el.remove(); };
-    if (closable) el.querySelector('#g41x').onclick = stop;
-    else el.querySelector('#g41adm').onclick = () => {
-      if (el.querySelector('#g41pw')) return;
+    if (closable) el.querySelector('#g8x').onclick = stop;
+    else el.querySelector('#g8adm').onclick = () => {
+      if (el.querySelector('#g8pw')) return;
       const w = document.createElement('div'); w.className = 'row'; w.style.cssText = 'justify-content:center;margin-top:10px';
-      w.innerHTML = '<input id="g41pw" type="password" placeholder="비밀번호" style="width:130px"><button class="btn sec" id="g41ok">입장</button>';
-      el.querySelector('.g41c').appendChild(w);
-      const go = () => { if (FC.adminOK(el.querySelector('#g41pw').value)) preview(); else FC.toast('비밀번호가 틀렸습니다'); };
-      el.querySelector('#g41ok').onclick = go; el.querySelector('#g41pw').onkeydown = e => { if (e.key === 'Enter') go(); };
+      w.innerHTML = '<input id="g8pw" type="password" placeholder="비밀번호" style="width:130px"><button class="btn sec" id="g8ok">입장</button>';
+      el.querySelector('.g8c').appendChild(w);
+      const go = () => { if (FC.adminOK(el.querySelector('#g8pw').value)) preview(); else FC.toast('비밀번호가 틀렸습니다'); };
+      el.querySelector('#g8ok').onclick = go; el.querySelector('#g8pw').onkeydown = e => { if (e.key === 'Enter') go(); };
     };
     const bolt = () => { const x0 = Math.random() * W, pts = [[x0, 0]]; let y = 0, x = x0; while (y < H * (.5 + Math.random() * .4)) { y += 30 + Math.random() * 50; x += (Math.random() - .5) * 90; pts.push([x, y]); } bolts.push({ pts, life: .22 }); };
     const frame = now => {
       if (!alive) return;
       const dt = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now;
-      const rem = Math.max(0, FC.REL41 - FC.now()), sec = Math.ceil(rem / 1000), inten = 1 - Math.min(1, rem / 300000);
+      const rem = Math.max(0, FC.REL8 - FC.now()), sec = Math.ceil(rem / 1000), inten = 1 - Math.min(1, rem / 3600000), fin = 1 - Math.min(1, rem / 120000);
       const w = el.clientWidth, h = el.clientHeight;
       if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
       W = w; H = h;
-      // 배경: 어두운 보라 + 맥동 + 회전 광선
       const g = c.createRadialGradient(w / 2, h * .42, 20, w / 2, h * .42, Math.max(w, h) * .8);
-      g.addColorStop(0, `hsl(${265 - inten * 20},70%,${12 + inten * 14}%)`); g.addColorStop(1, '#03030a');
+      g.addColorStop(0, `hsl(${265 - fin * 30},70%,${12 + fin * 16}%)`); g.addColorStop(1, '#03030a');
       c.fillStyle = g; c.fillRect(0, 0, w, h);
-      c.save(); c.translate(w / 2, h * .42); c.rotate(now / 4000 * (1 + inten * 3));
+      c.save(); c.translate(w / 2, h * .42); c.rotate(now / 4000 * (1 + inten * 2 + fin * 3));
       const rays = FC.low ? 8 : 14;
-      for (let i = 0; i < rays; i++) { c.rotate(Math.PI * 2 / rays); c.fillStyle = `rgba(${150 + inten * 100},${100 + inten * 60},255,${.05 + inten * .1})`; c.beginPath(); c.moveTo(0, 0); c.lineTo(-30, Math.max(w, h)); c.lineTo(30, Math.max(w, h)); c.closePath(); c.fill(); }
+      for (let i = 0; i < rays; i++) { c.rotate(Math.PI * 2 / rays); c.fillStyle = `rgba(${150 + fin * 100},${100 + fin * 60},255,${.05 + fin * .1})`; c.beginPath(); c.moveTo(0, 0); c.lineTo(-30, Math.max(w, h)); c.lineTo(30, Math.max(w, h)); c.closePath(); c.fill(); }
       c.restore();
-      // 떠오르는 입자
-      parts.forEach(p => { p.y -= p.s * dt * (1 + inten * 3); if (p.y < -.02) { p.y = 1.02; p.x = Math.random(); } c.fillStyle = `hsla(${p.h},100%,75%,${.35 + inten * .5})`; c.fillRect(p.x * w, p.y * h, p.r, p.r); });
-      // 매초 충격파
+      parts.forEach(p => { p.y -= p.s * dt * (1 + inten * 2 + fin * 3); if (p.y < -.02) { p.y = 1.02; p.x = Math.random(); } c.fillStyle = `hsla(${p.h},100%,75%,${.35 + fin * .5})`; c.fillRect(p.x * w, p.y * h, p.r, p.r); });
       if (sec !== lastSec) {
         lastSec = sec; shock.push({ r: 0, a: .8 });
         if (sec <= 10 && sec > 0) { BIG.textContent = sec; BIG.classList.remove('pop'); void BIG.offsetWidth; BIG.classList.add('pop'); beep(300 + (10 - sec) * 90, .18, .09); FLS.style.opacity = .35; setTimeout(() => FLS.style.opacity = 0, 90); }
         else if (sec > 10) BIG.textContent = '';
         if (sec <= 60 && sec > 10 && sec % 10 === 0) beep(520, .12, .06, 'triangle');
       }
-      shock.forEach(s => { s.r += dt * (260 + inten * 400); s.a -= dt * .8; if (s.a > 0) { c.strokeStyle = `rgba(160,200,255,${s.a * (.3 + inten * .5)})`; c.lineWidth = 2 + inten * 4; c.beginPath(); c.arc(w / 2, h * .42, s.r, 0, 7); c.stroke(); } });
+      shock.forEach(s => { s.r += dt * (260 + fin * 400); s.a -= dt * .8; if (s.a > 0) { c.strokeStyle = `rgba(160,200,255,${s.a * (.25 + fin * .5)})`; c.lineWidth = 2 + fin * 4; c.beginPath(); c.arc(w / 2, h * .42, Math.max(0, s.r), 0, 7); c.stroke(); } });
       shock = shock.filter(s => s.a > 0);
-      // 번개: 가까워질수록 자주
-      nextBolt -= dt; if (nextBolt <= 0 && rem < 120000) { bolt(); nextBolt = Math.max(.25, 3.2 - inten * 3.2) * (.6 + Math.random() * .8) * (FC.low ? 1.8 : 1); }
+      nextBolt -= dt; if (nextBolt <= 0 && rem < 600000) { bolt(); nextBolt = Math.max(.25, 4 - fin * 3.8) * (.6 + Math.random() * .8) * (FC.low ? 1.8 : 1); }
       bolts.forEach(b => { b.life -= dt; if (b.life > 0) { c.strokeStyle = `rgba(190,170,255,${b.life * 2.5})`; c.lineWidth = 6; c.beginPath(); b.pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.stroke(); c.strokeStyle = `rgba(255,255,255,${b.life * 4})`; c.lineWidth = 2; c.stroke(); } });
       bolts = bolts.filter(b => b.life > 0);
-      // 시간 표시 + 흔들림
-      const m = Math.floor(sec / 60), s2 = sec % 60;
-      T.textContent = `${String(m).padStart(2, '0')}:${String(s2).padStart(2, '0')}`;
-      const shake = sec <= 10 ? 7 : sec <= 60 ? 1.5 + inten * 2 : 0;
-      el.querySelector('.g41c').style.transform = shake ? `translate(${(Math.random() - .5) * shake}px,${(Math.random() - .5) * shake}px)` : '';
+      const p2 = n => String(n).padStart(2, '0');
+      T.textContent = `${p2(Math.floor(sec / 3600))}:${p2(Math.floor(sec % 3600 / 60))}:${p2(sec % 60)}`;
+      const shake = sec <= 10 ? 7 : sec <= 60 ? 1.5 + fin * 2 : 0;
+      el.querySelector('.g8c').style.transform = shake ? `translate(${(Math.random() - .5) * shake}px,${(Math.random() - .5) * shake}px)` : '';
       el.classList.toggle('hot', sec <= 60);
-      // 오픈!
       if (rem <= 0 && !opened) {
         opened = true; BIG.textContent = 'OPEN!'; BIG.classList.remove('pop'); void BIG.offsetWidth; BIG.classList.add('pop', 'open');
         FLS.style.transition = 'none'; FLS.style.opacity = 1; setTimeout(() => { FLS.style.transition = 'opacity 1.2s'; FLS.style.opacity = 0; }, 60); boom();
@@ -3337,34 +3391,20 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
     };
     requestAnimationFrame(frame);
   }
-  FC.showGate41 = showGate41;
-  FC.showGate = showGate;
+  FC.showGate8 = showGate8;
   FC.gate = cb => {
-    if (FC.NEW) {                                       // 4.0 이후
-      if (FC.V41) { cb(); return; }
-      const t = FC.now();
-      if (t >= FC.GATE41) { showGate41(); return; }     // 18:25~18:30 4.1 카운트다운
-      cb(); setTimeout(() => showGate41(), FC.GATE41 - t); return;
-    }
-    const now = FC.now();
-    if (now >= FC.LEGACY_END) { showGate(); return; }   // 08:00~12:00 카운트다운
-    cb();                                               // 옛날 버전으로 플레이
-    setTimeout(() => showGate(), FC.LEGACY_END - now);          // 08:00이 되면 켜둔 화면도 카운트다운으로 전환
+    if (FC.V8ON) { cb(); return; }
+    const t = FC.now();
+    if (t >= FC.GATE8) { showGate8(); return; }        // 11:00~12:00 카운트다운
+    cb(); setTimeout(() => showGate8(), FC.GATE8 - t);  // 켜둔 화면도 11:00이 되면 카운트다운으로 전환
   };
-
-  /* ---------- 로비 상단 카운트다운 바 (옛날 버전에서만) ---------- */
-  FC.cdbarHTML = () => (FC.NEW && FC.V41) ? '' : '<div class="cdbar" id="cdbar"></div>';
+  /* ---------- 로비 상단 카운트다운 바 (출시 전) ---------- */
+  FC.cdbarHTML = () => FC.V8ON ? '' : '<div class="cdbar c8" id="cdbar"></div>';
   setInterval(() => {
     const el = document.getElementById('cdbar'); if (!el) return;
-    if (FC.NEW) { // VER 4.1까지 남은 시간 (분·초)
-      const r = FC.REL41 - FC.now(); if (r <= 0) return;
-      const h = Math.floor(r / 36e5), m = Math.floor(r % 36e5 / 6e4), s = Math.floor(r % 6e4 / 1e3);
-      el.classList.add('c41');
-      el.innerHTML = `<span>🎅 VER 4.1 업데이트까지</span><b>${h ? h + '시간 ' : ''}${m}분 ${String(s).padStart(2, '0')}초</b><i>오후 6시 30분 오픈</i>`; return;
-    }
-    const r = FC.RELEASE - FC.now(); if (r <= 0) return;
+    const r = FC.REL8 - FC.now(); if (r <= 0) return;
     const p = n => String(n).padStart(2, '0'), d = Math.floor(r / 864e5), h = Math.floor(r % 864e5 / 36e5), m = Math.floor(r % 36e5 / 6e4), s = Math.floor(r % 6e4 / 1e3);
-    el.innerHTML = `<span>🎄 VER 4.0 업데이트까지</span><b>${d > 0 ? 'D-' + d + ' ' : ''}${p(h)}:${p(m)}:${p(s)}</b><i>12/12 오전 11시 오픈</i>`;
+    el.innerHTML = `<span>🔥 VER 8.0 업데이트까지</span><b>${d > 0 ? 'D-' + d + ' ' : ''}${p(h)}:${p(m)}:${p(s)}</b><i>12/19 낮 12시 오픈</i>`;
   }, 250);
 
   /* ---------- 초기화 ---------- */
@@ -3373,6 +3413,272 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
     FC.snowOn(c, 70);
     FC.applyTheme();
   };
+})();
+
+'use strict';
+/* VER 8.0: 홈 리뉴얼, 감독 레벨, 업적, 도감, 승부차기, 전적, 테마, 버전별 업데이트 내역 */
+(function () {
+  const FC = window.FC, V8 = FC.V8 = {};
+  const fmt = n => n.toLocaleString('ko-KR');
+  const $ = q => document.querySelector(q);
+
+  /* ---------- 저장 데이터 기본값 ---------- */
+  V8.ensure = () => {
+    const s = FC.state; if (!s) return s;
+    if (!s.xp) s.xp = 0;
+    if (!s.stats) s.stats = { played: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, cs: 0, big: 0, bs: 0, cur: 0, hist: [], pkw: 0, pkl: 0 };
+    s.ach = s.ach || {}; s.col = s.col || {}; s.seen = s.seen || {}; s.titles = s.titles || 0;
+    s.players.forEach(p => { s.seen[p.name] = 1; });
+    return s;
+  };
+
+  /* ---------- 감독 레벨 ---------- */
+  const need = l => (l - 1) * (l - 1) * 120;
+  V8.level = s => {
+    V8.ensure(); let lv = 1; while (s.xp >= need(lv + 1)) lv++;
+    return { lv, cur: s.xp - need(lv), span: need(lv + 1) - need(lv), pct: (s.xp - need(lv)) / (need(lv + 1) - need(lv)) };
+  };
+  V8.addXP = n => {
+    const s = V8.ensure(), b = V8.level(s).lv; s.xp += n; const a = V8.level(s).lv;
+    const out = { gain: n, ups: [], coin: 0, fp: 0 };
+    for (let L = b + 1; L <= a; L++) { out.ups.push(L); out.coin += 3000 * L; out.fp += 15 * L; }
+    s.coins += out.coin; s.fp += out.fp;
+    return out;
+  };
+  V8.onMatch = r => {
+    if (!FC.V8ON) return { gain: 0, ups: [], coin: 0, fp: 0 };
+    const s = V8.ensure(), st = s.stats;
+    st.played++; st[r.res === 'win' ? 'w' : r.res === 'draw' ? 'd' : 'l']++; st.gf += r.g; st.ga += r.ga;
+    if (r.ga === 0) st.cs++; if (r.g >= 5) st.big++;
+    st.cur = r.res === 'win' ? st.cur + 1 : 0; st.bs = Math.max(st.bs, st.cur);
+    st.hist.push(r.res === 'win' ? 'W' : r.res === 'draw' ? 'D' : 'L'); if (st.hist.length > 10) st.hist.shift();
+    const xp = { win: 60, draw: 30, loss: 15 }[r.res] + r.g * 5 + (r.isLeague ? 20 : 0) + (r.diff || 0) * 10;
+    return V8.addXP(xp);
+  };
+
+  /* ---------- 업적 ---------- */
+  const nIcon = s => s.players.filter(p => { const k = FC.pRarity(p); return k === 'icon' || k === 'eternal'; }).length;
+  const ACH = [
+    { id: 'w1', t: '첫 승리', d: '경기에서 1승', g: 1, v: s => s.stats.w, coin: 3000, fp: 20 },
+    { id: 'w10', t: '10승 달성', d: '누적 10승', g: 10, v: s => s.stats.w, coin: 15000, fp: 60 },
+    { id: 'w50', t: '승리의 아이콘', d: '누적 50승', g: 50, v: s => s.stats.w, coin: 60000, fp: 200 },
+    { id: 'w100', t: '백전백승', d: '누적 100승', g: 100, v: s => s.stats.w, coin: 150000, fp: 400 },
+    { id: 'g50', t: '득점 기계', d: '누적 50골', g: 50, v: s => s.stats.gf, coin: 12000, fp: 50 },
+    { id: 'g200', t: '골 폭격기', d: '누적 200골', g: 200, v: s => s.stats.gf, coin: 50000, fp: 150 },
+    { id: 'p30', t: '베테랑', d: '30경기 플레이', g: 30, v: s => s.stats.played, coin: 20000, fp: 80 },
+    { id: 's3', t: '연승 행진', d: '3연승', g: 3, v: s => s.stats.bs, coin: 8000, fp: 40 },
+    { id: 's7', t: '무적 행진', d: '7연승', g: 7, v: s => s.stats.bs, coin: 40000, fp: 150 },
+    { id: 'c5', t: '철벽 수비', d: '무실점 경기 5번', g: 5, v: s => s.stats.cs, coin: 15000, fp: 60 },
+    { id: 'b1', t: '대량 득점', d: '한 경기 5골 이상', g: 1, v: s => s.stats.big, coin: 10000, fp: 50 },
+    { id: 'pk5', t: '승부차기 달인', d: '승부차기 5승', g: 5, v: s => s.stats.pkw, coin: 20000, fp: 80 },
+    { id: 'l10', t: '노련한 감독', d: '감독 레벨 10', g: 10, v: s => V8.level(s).lv, coin: 30000, fp: 120 },
+    { id: 'sq50', t: '대가족', d: '선수 50명 보유', g: 50, v: s => s.players.length, coin: 20000, fp: 80 },
+    { id: 'ic3', t: 'ICON 수집가', d: 'ICON(이상) 3명 보유', g: 3, v: nIcon, coin: 30000, fp: 150 },
+    { id: 'et1', t: '영원의 전설', d: '이터널 선수 1명 보유', g: 1, v: s => s.players.filter(p => p.eternal).length, coin: 100000, fp: 500 },
+    { id: 't1', t: '리그 챔피언', d: '리그 우승 1회', g: 1, v: s => s.titles, coin: 30000, fp: 150 },
+    { id: 't3', t: '왕조 건설', d: '리그 우승 3회', g: 3, v: s => s.titles, coin: 100000, fp: 400 }
+  ];
+  V8.ACH = ACH;
+
+  /* ---------- 도감 ---------- */
+  const colList = () => { const seen = {}, out = []; FC.POOL.forEach(e => { if (!seen[e[0]]) { seen[e[0]] = 1; out.push(e); } }); return out.sort((a, b) => b[2] - a[2]); };
+  const MILE = [[25, 20000, 100], [50, 50000, 200], [75, 100000, 300], [100, 300000, 800]];
+  const colPct = s => Math.floor(colList().filter(e => s.seen[e[0]]).length / colList().length * 100);
+
+  /* ---------- 알림 점 ---------- */
+  V8.badge = () => {
+    const s = V8.ensure(); if (!s) return 0; V8.applyTheme();
+    let n = 0; const m = FC.mis();
+    if (s.daily !== FC.today()) n++;
+    FC.UIX.MIS.forEach(x => { if ((m[x.k] || 0) >= x.n && !m.claimed[x.k]) n++; });
+    ACH.forEach(a => { if (a.v(s) >= a.g && !s.ach[a.id]) n++; });
+    const cp = colPct(s); MILE.forEach(x => { if (cp >= x[0] && !s.col[x[0]]) n++; });
+    return n;
+  };
+
+  /* ---------- 테마 ---------- */
+  const THEMES = [['base', '기본 네이비'], ['gold', '블랙 골드'], ['green', '그린 피치'], ['neon', '퍼플 네온'], ['red', '레드']];
+  V8.applyTheme = () => { const t = FC.V8ON && FC.opt && FC.opt.theme || 'base'; THEMES.forEach(x => document.body.classList.toggle('th-' + x[0], x[0] !== 'base' && x[0] === t)); };
+
+  /* ---------- 홈 ---------- */
+  V8.homeBody = () => {
+    const s = V8.ensure(), U = FC.UIX, t = U.myTeam(), lv = V8.level(s), st = s.stats;
+    const best = s.players.slice().sort((a, b) => FC.ovr(b) - FC.ovr(a))[0];
+    const opp = U.nextOpp(), L = s.league;
+    const form = st.hist.slice(-5).map(r => `<span class="fm ${r}">${r === 'W' ? '승' : r === 'D' ? '무' : '패'}</span>`).join('') || '<span class="tsub">아직 경기가 없어요</span>';
+    const bd = V8.badge();
+    const tile = (go, ic, t2, sub, dot) => `<button class="tile" data-go="${go}"><span class="ti">${ic}${dot ? `<u class="dot">${dot}</u>` : ''}</span><b>${t2}</b><small>${sub}</small></button>`;
+    return `<div class="hero">
+        <div class="hinfo"><div class="tsub">시즌 ${s.season} · ${L.round < 3 ? `${L.round + 1}라운드` : '종료'}</div>
+          <div class="hname">${t.name}</div>
+          <div class="hlv"><b>LV ${lv.lv}</b><div class="xpbar big"><i style="width:${Math.round(lv.pct * 100)}%"></i></div><small>${lv.cur}/${lv.span} XP</small></div>
+          <div class="hnext">${opp != null ? `다음 경기 <b>vs ${FC.TEAMS[opp].name}</b>` : '리그 종료 · 다음 시즌으로!'}</div>
+          ${opp != null ? '<button class="btn big hplay" id="play">⚽ 경기 시작</button>' : '<button class="btn big hplay" id="next">다음 시즌</button>'}
+        </div>
+        <div class="hcard">${best ? U.cardHTML(best) : ''}<div class="tsub" style="text-align:center;margin-top:4px">대표 선수</div></div>
+      </div>
+      <div class="tiles">${tile('play', '⚽', '리그·친선', '경기하러 가기')}${tile('pk', '🥅', '승부차기', '미니게임')}${tile('pack', '🎁', '선수팩', '새 선수 뽑기')}
+        ${tile('quest', '🏆', '도전', '업적·미션·도감', bd)}${tile('squad', '👥', '스쿼드', '포메이션 변경')}${tile('notes', '📰', '업데이트', FC.VERSION)}</div>
+      <h3>최근 5경기</h3><div class="panel row" style="gap:6px">${form}<span class="grow"></span><span class="tsub">${st.w}승 ${st.d}무 ${st.l}패</span></div>
+      ${FC.xmasHTML()}
+      <h3>오늘의 보상</h3>${U.dailyHTML()}`;
+  };
+
+  /* ---------- 도전 ---------- */
+  V8.questBody = () => {
+    const s = V8.ensure(), U = FC.UIX, lv = V8.level(s), cl = colList(), cp = colPct(s);
+    const ach = ACH.map(a => { const v = Math.min(a.v(s), a.g), done = a.v(s) >= a.g, got = s.ach[a.id];
+      return `<div class="row ach ${got ? 'got' : ''}"><div class="grow"><b>${got ? '✅ ' : ''}${a.t}</b><div class="tsub">${a.d} · ${fmt(v)}/${fmt(a.g)} · ● ${fmt(a.coin)} · ◆ ${a.fp}</div><div class="xpbar"><i style="width:${Math.round(v / a.g * 100)}%"></i></div></div>
+        <button class="btn ${done && !got ? '' : 'sec'}" data-ach="${a.id}" ${done && !got ? '' : 'disabled'}>${got ? '완료' : done ? '받기' : '진행 중'}</button></div>`; }).join('');
+    return `<h2>도전</h2>
+      <div class="panel"><div class="row"><div class="grow"><div class="tsub">감독 레벨</div><div style="font-family:var(--disp);font-size:26px">LV ${lv.lv}</div></div><div class="tsub">다음 레벨까지 ${fmt(lv.span - lv.cur)} XP<br>레벨업 보상: ● ${fmt(3000 * (lv.lv + 1))} · ◆ ${15 * (lv.lv + 1)}</div></div><div class="xpbar big"><i style="width:${Math.round(lv.pct * 100)}%"></i></div></div>
+      <h3>오늘의 보상</h3>${U.dailyHTML()}
+      <h3>일일 미션</h3>${U.missionHTML()}
+      <h3>업적 ${ACH.filter(a => s.ach[a.id]).length}/${ACH.length}</h3><div class="panel achs">${ach}</div>
+      <h3>선수 도감 ${cp}%</h3><div class="panel"><div class="row" style="margin-bottom:8px">${MILE.map(x => `<button class="btn ${cp >= x[0] && !s.col[x[0]] ? '' : 'sec'}" data-col="${x[0]}" ${cp >= x[0] && !s.col[x[0]] ? '' : 'disabled'}>${s.col[x[0]] ? '✅' : ''}${x[0]}% ● ${fmt(x[1])}</button>`).join('')}</div>
+        <div class="xpbar big"><i style="width:${cp}%"></i></div><div class="tsub" style="margin:6px 0 8px">보유했던 선수가 도감에 기록돼요. (${cl.filter(e => s.seen[e[0]]).length}/${cl.length}명)</div>
+        <div class="coll">${cl.map(e => { const o = s.seen[e[0]]; return `<div class="ctile r-${FC.rarity(e[2])} ${o ? '' : 'lock'}"><b>${o ? e[2] : '?'}</b><span>${e[1]}</span><i>${o ? e[0] : '???'}</i></div>`; }).join('')}</div></div>`;
+  };
+  V8.bindQuest = rerender => {
+    const s = FC.state;
+    document.querySelectorAll('[data-ach]').forEach(b => b.onclick = () => {
+      const a = ACH.find(x => x.id === b.dataset.ach); if (!a || s.ach[a.id] || a.v(s) < a.g) return;
+      s.ach[a.id] = 1; s.coins += a.coin; s.fp += a.fp; FC.save(); FC.toast(`업적 달성! 코인 ${fmt(a.coin)}, FP ${a.fp}`); rerender();
+    });
+    document.querySelectorAll('[data-col]').forEach(b => b.onclick = () => {
+      const k = +b.dataset.col, x = MILE.find(m => m[0] === k); if (!x || s.col[k] || colPct(s) < k) return;
+      s.col[k] = 1; s.coins += x[1]; s.fp += x[2]; FC.save(); FC.toast(`도감 ${k}% 보상! 코인 ${fmt(x[1])}, FP ${x[2]}`); rerender();
+    });
+  };
+
+  /* ---------- 더보기 ---------- */
+  V8.moreBody = () => {
+    const s = V8.ensure(), st = s.stats, lv = V8.level(s), th = FC.opt.theme || 'base';
+    const rate = st.played ? Math.round(st.w / st.played * 100) : 0;
+    const box = (n, l) => `<div class="sbx"><b>${n}</b><small>${l}</small></div>`;
+    return `<h2>더보기</h2>
+      <h3>전적</h3><div class="panel"><div class="sgrid">${box(st.played, '경기')}${box(st.w + '승 ' + st.d + '무 ' + st.l + '패', '전적')}${box(rate + '%', '승률')}${box(st.gf + ' : ' + st.ga, '득점 : 실점')}
+        ${box(st.bs, '최다 연승')}${box(st.cs, '클린시트')}${box(st.pkw + '승 ' + st.pkl + '패', '승부차기')}${box(s.titles, '리그 우승')}${box('LV ' + lv.lv, '감독 레벨')}</div></div>
+      <h3>로비 테마</h3><div class="chips">${THEMES.map(x => `<button class="fchip ${th === x[0] ? 'on' : ''}" data-theme="${x[0]}">${x[1]}</button>`).join('')}</div>
+${V8.settingsHTML()}
+      <div class="tsub" style="margin-top:18px">제작자 ${FC.STUDIO} · 버전 ${FC.VERSION}</div>`;
+  };
+  V8.settingsHTML = () => `
+      <h3>경기 설정</h3><div class="panel"><div class="row">
+        <label class="grow tsub">화면<br><select id="optView"><option value="2d">2D 화면</option><option value="3d">3D 화면</option></select></label>
+        <label class="grow tsub">3D 시점<br><select id="optCam"><option value="0">방송 시점</option><option value="1">추격 시점</option><option value="2">탑뷰</option></select></label>
+        <label class="grow tsub">그래픽 품질<br><select id="optGfx"><option value="high">높음</option><option value="low">낮음 (저사양)</option></select></label>
+        <label class="grow tsub">리그 난이도<br><select id="optLd"><option value="0">쉬움 (보상 ×0.8)</option><option value="1">보통</option><option value="2">어려움 (보상 ×1.4)</option><option value="3">월드클래스 (보상 ×2)</option></select></label>
+        <label class="grow tsub">크리스마스 테마<br><select id="optXm"><option value="auto">자동 (12월)</option><option value="on">항상 켜기</option><option value="off">끄기</option></select></label>
+        <label class="grow tsub">경기 시간<br><select id="optLen"><option value="40">빠르게 (전후반 40초)</option><option value="60">보통 (60초)</option><option value="120">길게 (120초)</option></select></label></div></div>
+      <h3>설정</h3><div class="row"><button class="btn sec" id="notes">📰 업데이트 내역</button><button class="btn sec" id="reset">처음부터 다시 시작</button><button class="btn sec" id="adminbtn">어드민</button></div>
+`;
+  V8.bindMore = rerender => {
+    document.querySelectorAll('[data-theme]').forEach(b => b.onclick = () => { FC.opt.theme = b.dataset.theme; FC.saveOpt(); V8.applyTheme(); rerender(); });
+  };
+
+  /* ---------- 업데이트 내역 (버전 버튼) ---------- */
+  V8.notes = () => {
+    const N = FC.NOTES; let sel = 0;
+    const m = document.createElement('div'); m.className = 'modal';
+    const draw = () => {
+      const n = N[sel];
+      m.innerHTML = `<div class="panel adm"><div class="row" style="justify-content:space-between"><h2 style="margin:0">업데이트 내역</h2><button class="btn" id="nclose">확인</button></div>
+        <div class="chips nver">${N.map((x, i) => `<button class="fchip ${i === sel ? 'on' : ''}" data-n="${i}">${x[0].replace('VER ', '')}</button>`).join('')}</div>
+        <h3 style="margin-top:6px;color:var(--acc)">${n[0]}${n[1] ? ' · ' + n[1] : ''}</h3><ul style="margin:0;padding-left:18px;line-height:1.7">${n[2].map(x => `<li>${x}</li>`).join('')}</ul>
+        <div class="tsub" style="margin-top:14px">제작자 ${FC.STUDIO} · ${FC.VERSION}</div></div>`;
+      m.querySelector('#nclose').onclick = () => m.remove();
+      m.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { sel = +b.dataset.n; draw(); });
+    };
+    draw(); document.body.appendChild(m);
+  };
+  FC.showNotes = V8.notes;
+
+  /* ---------- 승부차기 ---------- */
+  V8.penalty = rerender => {
+    const s = V8.ensure();
+    const el = document.createElement('div'); el.className = 'pkg';
+    document.body.appendChild(el);
+    let timers = [], raf = 0, dead = false;
+    const later = (f, ms) => { const t = setTimeout(() => { if (!dead) f(); }, ms); timers.push(t); };
+    const close = () => { dead = true; timers.forEach(clearTimeout); cancelAnimationFrame(raf); el.remove(); rerender(); };
+    const ZX = [1 / 6, .5, 5 / 6], ZY = [.28, .74];
+    const zpos = z => ({ x: ZX[z % 3] * 100, y: ZY[Math.floor(z / 3)] * 100 });
+    const adj = (a, b) => Math.floor(a / 3) === Math.floor(b / 3) && Math.abs(a % 3 - b % 3) === 1;
+    let G;
+    const start = () => {
+      G = { me: [], op: [], turn: 'me', aim: null, busy: false, m: .5, over: false, msg: '' };
+      draw(); loop();
+    };
+    const dots = a => { let h = ''; for (let i = 0; i < Math.max(5, a.length); i++) h += `<i class="pd ${a[i] === 1 ? 'g' : a[i] === 0 ? 'x' : ''}"></i>`; return h; };
+    const sc = a => a.filter(x => x === 1).length;
+    const draw = () => {
+      el.innerHTML = `<div class="pkin"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2 style="margin:0">🥅 승부차기</h2><div class="tsub">5번씩 · 동점이면 서든데스</div></div><button class="btn sec" id="pkx">나가기</button></div>
+        <div class="pkscore"><div><b>나</b> ${dots(G.me)} <span>${sc(G.me)}</span></div><div><b>상대</b> ${dots(G.op)} <span>${sc(G.op)}</span></div></div>
+        <div class="pkmsg" id="pkmsg">${G.msg || (G.turn === 'me' ? '슛할 곳을 고르고, 게이지가 가운데일 때 슛!' : '상대가 찹니다! 몸을 날릴 곳을 고르세요')}</div>
+        <div class="goal" id="goal">${[0, 1, 2, 3, 4, 5].map(z => `<button class="zone ${G.aim === z ? 'aim' : ''}" data-z="${z}" style="left:${zpos(z).x}%;top:${zpos(z).y}%"></button>`).join('')}
+          <div class="keeper" id="kp" style="left:50%;top:62%">🧤</div><div class="ball" id="bl" style="left:50%;top:128%">⚽</div></div>
+        ${G.turn === 'me' && !G.over ? '<div class="meter"><i id="mk"></i></div><button class="btn big" id="shoot" style="width:100%;margin-top:10px">슛!</button>' : ''}
+        ${G.over ? `<div class="pkres">${G.win ? '🏆 승리!' : '😢 패배'}</div><div class="row" style="justify-content:center"><button class="btn" id="again">다시 하기</button><button class="btn sec" id="pkx2">나가기</button></div>` : ''}</div>`;
+      $('#pkx').onclick = close; const x2 = $('#pkx2'); if (x2) x2.onclick = close;
+      const ag = $('#again'); if (ag) ag.onclick = start;
+      el.querySelectorAll('.zone').forEach(b => b.onclick = () => {
+        if (G.busy || G.over) return; const z = +b.dataset.z;
+        if (G.turn === 'me') { G.aim = z; el.querySelectorAll('.zone').forEach(q => q.classList.toggle('aim', +q.dataset.z === z)); }
+        else defend(z);
+      });
+      const sh = $('#shoot'); if (sh) sh.onclick = shoot;
+    };
+    const loop = () => { if (dead) return; const mk = $('#mk'); if (mk && !G.busy) { G.m = (Math.sin(performance.now() / 260) + 1) / 2; mk.style.left = G.m * 100 + '%'; } raf = requestAnimationFrame(loop); };
+    const msg = t => { const e = $('#pkmsg'); if (e) e.textContent = t; };
+    const anim = (shotZ, keepZ, wide) => {
+      const b = $('#bl'), k = $('#kp'); if (!b || !k) return;
+      const p = zpos(shotZ), q = zpos(keepZ);
+      b.style.transition = 'all .45s cubic-bezier(.2,.8,.3,1)'; k.style.transition = 'all .35s ease-out';
+      b.style.left = (wide ? (p.x < 50 ? -12 : 112) : p.x) + '%'; b.style.top = (wide ? p.y - 30 : p.y) + '%';
+      k.style.left = q.x + '%'; k.style.top = q.y + '%';
+    };
+    const resolve = (isMe, goal, text) => {
+      (isMe ? G.me : G.op).push(goal ? 1 : 0); G.msg = text; msg(text);
+      const t = $('#goal'); if (t) { t.classList.toggle('flashg', goal); t.classList.toggle('flashs', !goal); }
+      later(() => { const f = checkEnd(); if (!f) { G.turn = G.turn === 'me' ? 'op' : 'me'; G.aim = null; G.busy = false; G.msg = ''; draw(); if (G.turn === 'op') later(() => {}, 0); } }, 1300);
+    };
+    const checkEnd = () => {
+      const a = G.me.length, b = G.op.length, ms = sc(G.me), os = sc(G.op);
+      let end = false, win = false;
+      if (a <= 5 && b <= 5 && !(a === 5 && b === 5)) {
+        if (ms > os + (5 - b)) { end = true; win = true; } else if (os > ms + (5 - a)) { end = true; win = false; }
+      }
+      if (!end && a === b && a >= 5 && ms !== os) { end = true; win = ms > os; }
+      if (!end && a >= 15) { end = true; win = Math.random() < .5; }
+      if (!end) return false;
+      G.over = true; G.win = win; G.busy = true;
+      const coin = win ? 4000 + sc(G.me) * 500 : 1000, fp = win ? 20 : 5;
+      s.coins += coin; s.fp += fp; s.stats[win ? 'pkw' : 'pkl']++;
+      const xp = V8.addXP(win ? 25 : 10);
+      G.msg = `${win ? '승리' : '패배'}! 코인 +${fmt(coin)}, FP +${fp}, XP +${xp.gain}${xp.ups.length ? ` · 레벨 ${xp.ups[xp.ups.length - 1]} 달성!` : ''}`;
+      FC.save(); draw(); return true;
+    };
+    const shoot = () => {
+      if (G.busy || G.over) return; if (G.aim == null) { msg('먼저 골대에서 슛할 곳을 눌러주세요'); return; }
+      G.busy = true; const acc = Math.abs(G.m - .5) * 2, z = G.aim;
+      const kz = Math.floor(Math.random() * 6), wide = acc > .85;
+      anim(z, kz, wide);
+      const saved = !wide && (kz === z || (adj(kz, z) && Math.random() < (acc < .25 ? .1 : .3)) );
+      later(() => resolve(true, !wide && !saved, wide ? '빗나갔다! 😱' : saved ? '선방! 🧤' : acc < .2 ? '⚽ 골!! 완벽한 슛!' : '⚽ 골!'), 480);
+    };
+    const defend = dz => {
+      G.busy = true;
+      const w = [1.3, .6, 1.3, 1.3, .6, 1.3], tot = w.reduce((a, b) => a + b); let r = Math.random() * tot, z = 0; for (; z < 5; z++) { r -= w[z]; if (r <= 0) break; }
+      const wide = Math.random() < .1;
+      anim(z, dz, wide);
+      const saved = !wide && (dz === z || (adj(dz, z) && Math.random() < .25));
+      later(() => resolve(false, !wide && !saved, wide ? '상대가 하늘로 날렸다! 😆' : saved ? '선방 성공! 🧤' : '실점... 😭'), 480);
+    };
+    start();
+  };
+
+  V8.applyTheme();
 })();
 
 
