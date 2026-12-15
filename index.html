@@ -511,6 +511,49 @@ body.th-red { --bg: #150708; --bg2: #240d10; --bg3: #381419; --line: #7a2430; --
 @keyframes g8open { 0% { opacity: 1; transform: scale(3); } 30% { opacity: 1; transform: scale(1); } 100% { opacity: 1; transform: scale(1.08); } }
 .g8flash { position: absolute; inset: 0; z-index: 4; background: #fff; opacity: 0; pointer-events: none; transition: opacity .12s; }
 
+/* ===== 뽑기 연출 강화 (VER 8.0) ===== */
+.pkbeam { position: absolute; left: 50%; bottom: -8%; width: min(36vw, 230px); height: 135%; transform: translateX(-50%); background: linear-gradient(0deg, transparent 0, var(--bc, #fff) 28%, #fff 52%, var(--bc, #fff) 78%, transparent 100%); filter: blur(12px); opacity: .9; pointer-events: none; }
+.pkbeam::after { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 8px; margin-left: -4px; background: #fff; filter: blur(3px); }
+.pkbeam.bpulse { animation: bpulse .42s ease-out; }
+@keyframes bpulse { 0% { transform: translateX(-50%) scaleX(.4); opacity: 1; } 40% { transform: translateX(-50%) scaleX(2.4); } 100% { transform: translateX(-50%) scaleX(1); opacity: .9; } }
+.pkbeamtxt { position: absolute; left: 0; right: 0; top: 30%; text-align: center; font-family: var(--disp); font-size: 22px; letter-spacing: .5em; z-index: 3; animation: bt 1s ease-in-out infinite alternate; }
+@keyframes bt { from { opacity: .5; } to { opacity: 1; } }
+.pkrays { position: absolute; left: 50%; top: 46%; width: 220vmax; height: 220vmax; margin: -110vmax; background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--c) 40%, transparent) 0 5deg, transparent 5deg 15deg); -webkit-mask: radial-gradient(circle, #000 0, transparent 38%); mask: radial-gradient(circle, #000 0, transparent 38%); animation: rrot 14s linear infinite; pointer-events: none; opacity: .75; }
+@keyframes rrot { to { transform: rotate(360deg); } }
+.pk.low .pkrays { animation: none; }
+.pksh { position: absolute; left: 50%; top: 46%; width: 110px; height: 170px; margin: -85px 0 0 -55px; background: linear-gradient(135deg, var(--c), #fff 60%, var(--c)); clip-path: polygon(50% 0, 100% 100%, 0 78%); opacity: 0; z-index: 5; pointer-events: none; animation: shard .95s cubic-bezier(.1, .7, .3, 1) forwards; }
+@keyframes shard { 0% { opacity: 1; transform: rotate(var(--a)) translateY(0) scale(.3); } 100% { opacity: 0; transform: rotate(var(--a)) translateY(-62vh) scale(1.2) rotateZ(200deg); } }
+.pk.icon .pkbig { animation: bigglitch 2.4s steps(1) infinite; }
+@keyframes bigglitch { 0%, 88%, 100% { text-shadow: none; transform: translate(-50%, -50%); } 90% { text-shadow: 5px 0 #ff2bd6, -5px 0 #19d3ff; transform: translate(-48%, -50%); } 94% { text-shadow: -6px 0 #ff2bd6, 6px 0 #19d3ff; transform: translate(-52%, -50%); } }
+.pktot { text-align: center; font-family: var(--disp); letter-spacing: .15em; color: var(--mut); margin: -2px 0 10px; } .pktot b { color: var(--acc); font-size: 26px; margin-left: 8px; }
+
+/* ===== 뽑기 2.0: 당겨서 찢기 + 워크아웃 터널 + 슬램 ===== */
+.pkarr { position: absolute; left: 0; right: 0; top: 46%; display: flex; justify-content: space-between; padding: 0 6%; font-size: 34px; color: #fff; pointer-events: none; animation: arr .8s ease-in-out infinite alternate; text-shadow: 0 0 16px var(--c); }
+@keyframes arr { from { transform: translateX(0); opacity: .4; } to { transform: translateX(10px); opacity: 1; } }
+.pkarr span:first-child { animation: arrl .8s ease-in-out infinite alternate; } @keyframes arrl { from { transform: translateX(0); } to { transform: translateX(-20px); } }
+.pkpack .half { transition: none; }
+.wo { position: absolute; inset: 0; background: #000; overflow: hidden; }
+.wotun { position: absolute; inset: 0; background: radial-gradient(circle at 50% 46%, #fff 0, #bcd6ff 2.5%, #1b2547 11%, #070913 40%, #000 75%); animation: tflick 2.2s steps(1) infinite; }
+@keyframes tflick { 0%, 30%, 34%, 100% { opacity: 1; } 31% { opacity: .55; } 32% { opacity: 1; } 33% { opacity: .7; } }
+.wor { position: absolute; left: 50%; top: 46%; width: 46vmin; height: 34vmin; border: 3px solid rgba(150, 185, 255, .55); border-radius: 6px; box-shadow: 0 0 22px rgba(120, 160, 255, .35), inset 0 0 22px rgba(120, 160, 255, .25); transform: translate(-50%, -50%) scale(.1); animation: worun 1.3s linear infinite; }
+@keyframes worun { 0% { transform: translate(-50%, -50%) scale(.1); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(-50%, -50%) scale(5.2); opacity: 0; } }
+.wosp { position: absolute; top: -10%; width: 40%; height: 120%; background: linear-gradient(180deg, rgba(255, 255, 255, .35), transparent 75%); clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%); opacity: 0; animation: wsp .9s steps(1) infinite; }
+.wosp.l { left: 2%; transform: rotate(14deg); } .wosp.r { right: 2%; transform: rotate(-14deg); animation-delay: .45s; }
+@keyframes wsp { 0% { opacity: .0; } 50% { opacity: .55; } }
+.wohalo { position: absolute; left: 50%; top: 46%; width: 220px; height: 220px; margin: -110px 0 0 -110px; border-radius: 50%; background: radial-gradient(circle, #fff 0, rgba(255, 255, 255, .85) 28%, color-mix(in srgb, var(--c) 60%, transparent) 55%, transparent 72%); }
+.wosil { position: absolute; left: 50%; top: 46%; width: 150px; height: 230px; margin: -115px 0 0 -75px; transform: scale(.06); transform-origin: 50% 60%; filter: brightness(0); }
+.wosil svg { width: 100%; height: 100%; display: block; }
+.woclue { position: absolute; left: 0; right: 0; bottom: 12%; display: flex; justify-content: center; gap: 14px; z-index: 4; }
+.woc { text-align: center; min-width: 86px; padding: 8px 14px; border: 2px solid var(--c); border-radius: 12px; background: #000a; animation: wocin .35s cubic-bezier(.2, 1.6, .4, 1); box-shadow: 0 0 24px color-mix(in srgb, var(--c) 50%, transparent); }
+.woc small { display: block; font-size: 10px; letter-spacing: .3em; color: var(--mut); } .woc b { font-family: var(--disp); font-weight: 400; font-size: 32px; } .woc u { text-decoration: none; opacity: .6; }
+@keyframes wocin { from { transform: scale(2.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.wotag { position: absolute; top: 9%; left: 0; right: 0; text-align: center; font-family: var(--disp); letter-spacing: .6em; font-size: 15px; color: #fff; opacity: .7; animation: bt 1s ease-in-out infinite alternate; }
+.pkhero.slam { animation: slamin .55s cubic-bezier(.15, .9, .25, 1) both; }
+.pkhero.slam .fc { transition: none; }
+@keyframes slamin { 0% { transform: scale(5.5); opacity: 0; filter: blur(22px); } 45% { transform: scale(.9); opacity: 1; filter: blur(0); } 65% { transform: scale(1.07); } 100% { transform: scale(1); } }
+.pkcrk { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; animation: crk 1.6s ease-out forwards; }
+@keyframes crk { 0% { opacity: 0; clip-path: circle(0% at 50% 46%); } 12% { opacity: 1; clip-path: circle(80% at 50% 46%); } 100% { opacity: 0; clip-path: circle(120% at 50% 46%); } }
+
 </style>
 </head>
 <body>
@@ -2124,6 +2167,8 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
       s.connect(f); f.connect(g); g.connect(a.destination); s.start();
     } catch (e) { /* 소리 불가 */ }
   }
+  const drop = () => { tone(150, .8, 'sawtooth', .13, 26); tone(58, 1.1, 'sine', .28, 30); noise(.7, 5200, 180, .2); };
+  const whoosh = () => noise(.45, 400, 7000, .12);
   const thump = v => { tone(95, .25, 'sine', v || .12, 36); };
   const chord = (fs, d, type, v) => fs.forEach(f => tone(f, d, type || 'triangle', (v || .08) / fs.length * 1.6));
   function riser() {
@@ -2239,15 +2284,19 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
       stage.innerHTML = `<div class="pkdrop"><div class="pkpackwrap" id="pkw"><div class="pkglow" id="pkglow"></div><div class="pkpack" id="pkpk" style="--pc:${pack.color}"><div class="half l"></div><div class="half r"></div><div class="pklogo">FC</div>
         <svg class="pkcrack" viewBox="0 0 100 140" preserveAspectRatio="none"><path d="M50 0 L44 22 L58 40 L40 62 L60 80 L42 104 L52 140" /><path d="M44 22 L22 30 M58 40 L84 46 M40 62 L16 74 M60 80 L88 92 M42 104 L26 120" /></svg>
         <div class="pkshine"></div><span class="pkname2">${pack.name}</span></div></div></div>
-        <div class="pkchg"><div class="pkchgbar"><i id="pkchg"></i></div><div class="pkhint" id="pkhint">터치해서 개봉</div></div>`;
+        <div class="pkchg"><div class="pkchgbar"><i id="pkchg"></i></div><div class="pkhint" id="pkhint">◀  양옆으로 당겨서 찢기  ▶</div><button class="btn sec" id="pkauto" hidden style="margin-top:10px">탭으로 개봉</button></div><div class="pkarr" id="pkarr"><span>◀</span><span>▶</span></div>`;
       later(() => { shake(true); rings(1, pack.color); fx.burst(cx(), cy() + 120, 30, ['#ffffff', pack.color], 5, .3); thump(.2); noise(.5, 2400, 200, .12); vib(40); }, 520);
       let chg = 0, holding = false, last = performance.now(), ripped = false, rh = null, beat = 0, tapT = 0;
       const pk = stage.querySelector('#pkpk'), bar = stage.querySelector('#pkchg'), hint = stage.querySelector('#pkhint');
+      const hl = pk.querySelector('.half.l'), hr = pk.querySelector('.half.r'), arrows = stage.querySelector('#pkarr');
+      let tgt = 0, sx = 0, lastTick = 0;
       const glow = stage.querySelector('#pkglow'), crack = stage.querySelector('.pkcrack'), vig = m.querySelector('.pkvig');
       const loop = t => {
         if (!alive || ripped) return;
         const dt = Math.min(.12, (t - last) / 1000); last = t;
-        chg = Math.max(0, Math.min(1, chg + (holding ? dt / 1.2 : -dt / .65)));
+        chg += (tgt - chg) * Math.min(1, dt * (tgt > chg ? 16 : 7)); if (chg < .002 && tgt === 0) chg = 0;
+        hl.style.transform = `translateX(${-chg * 80}px) rotate(${-chg * 10}deg)`; hr.style.transform = `translateX(${chg * 80}px) rotate(${chg * 10}deg)`;
+        arrows.style.opacity = chg > .05 ? 0 : 1;
         glow.style.opacity = (.3 + chg * .7).toFixed(2); glow.style.transform = 'scale(' + (1 + chg * 1.5).toFixed(2) + ')';
         vig.style.opacity = (.45 + chg * .5).toFixed(2); crack.style.opacity = chg.toFixed(2);
         bar.style.width = (chg * 100) + '%';
@@ -2258,17 +2307,23 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
           if (beat <= 0) { thump(.1 + chg * .12); vib(12 + chg * 25); beat = 520 - chg * 380; }
           if (Math.random() < chg * .12) fx.bolt(cx(), cy(), cx() + (Math.random() - .5) * 600, cy() + (Math.random() - .5) * 700, bc, 2);
         }
-        hint.textContent = chg > .01 ? (chg > .75 ? '터진다...!!' : '충전 중...') : '터치해서 개봉';
-        if (chg >= 1) { rip(); return; }
+        hint.textContent = chg > .01 ? (chg > .75 ? '찢어버려...!!' : '더 당겨!') : '◀  양옆으로 당겨서 찢기  ▶';
+        { const tk = Math.floor(chg * 8); if (tk !== lastTick) { if (tk > lastTick) { tone(200 + tk * 90, .05, 'square', .04); vib(8 + tk * 3); } lastTick = tk; } }
+        if (chg >= .985) { rip(); return; }
         requestAnimationFrame(loop);
       };
       requestAnimationFrame(loop);
       // 한 번 터치하면 자동으로 충전되어 개봉 (길게 누를 필요 없음)
-      const down = () => { if (ripped || holding) return; holding = true; if (!rh) rh = riser(); };
-      stage.onpointerdown = down;
+      const down = e => { if (ripped) return; holding = true; sx = e.clientX; try { stage.setPointerCapture(e.pointerId); } catch (er) { } if (!rh) rh = riser(); };
+      const move = e => { if (!holding || ripped) return; tgt = Math.min(1, Math.abs(e.clientX - sx) / 110); };
+      const up = () => { if (ripped) return; holding = false; if (!auto) tgt = 0; if (rh) { rh.stop(); rh = null; } };
+      let auto = false;
+      stage.onpointerdown = down; stage.onpointermove = move; stage.onpointerup = up; stage.onpointercancel = up;
+      later(() => { if (!ripped && chg < .05) { const bt = stage.querySelector('#pkauto'); if (bt) bt.hidden = false; } }, 6000);
+      stage.querySelector('#pkauto').onclick = e => { e.stopPropagation(); auto = true; holding = true; tgt = 1; if (!rh) rh = riser(); };
 
       function rip() {
-        ripped = true; stage.onpointerdown = stage.onpointerup = stage.onpointercancel = null;
+        ripped = true; stage.onpointerdown = stage.onpointerup = stage.onpointercancel = stage.onpointermove = null;
         if (rh) { rh.stop(); rh = null; }
         glow.style.opacity = 0; vig.style.opacity = .55;
         stage.querySelector('#pkw').classList.add('tear');
@@ -2280,38 +2335,77 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
         vib([60, 40, 120]);
         later(() => { fx.lightning(cx(), cy(), 4, bc); thump(.2); }, 260);
         stage.querySelector('.pkchg').remove();
-        later(() => reveal(0), 1500);
+        later(() => reveal(0), 1000);
       }
     }
 
+    /* 1.5) 워크아웃: 어두운 터널에서 실루엣이 걸어 나온다 (단서: 포지션 → 오버롤 → 등급) */
+    function walkout(p, r, rk, next) {
+      const col = RC[r], full = rk >= 3, dur = full ? 4200 : 2500;
+      m.style.setProperty('--c', col); m.classList.add('tense');
+      stage.onpointerdown = stage.onpointerup = stage.onpointercancel = stage.onpointermove = null;
+      stage.innerHTML = `<div class="wo"><div class="wotun"></div>${[0, 1, 2, 3, 4, 5].map(q => `<div class="wor" style="animation-delay:${-q * .2}s"></div>`).join('')}<div class="wosp l"></div><div class="wosp r"></div>
+        <div class="wohalo" id="woh"></div><div class="wosil" id="wos">${avatarSVG(p.name, '#000')}</div><div class="woclue" id="woc"></div><div class="wotag">WALKOUT</div></div>`;
+      const sil = stage.querySelector('#wos'), halo = stage.querySelector('#woh'), clue = stage.querySelector('#woc');
+      const say = (html, at) => later(() => { if (!stage.querySelector('#woc')) return; const d = document.createElement('div'); d.className = 'woc'; d.innerHTML = html; clue.appendChild(d); thump(.22); tone(180, .3, 'sawtooth', .07, 520); vib(35); }, at);
+      say(`<small>POSITION</small><b>${p.pos}</b>`, dur * .24);
+      say(`<small>RATING</small><b>${Math.floor(FC.ovr(p) / 10)}<u>?</u></b>`, dur * .5);
+      if (full) say(`<small>GRADE</small><b style="color:${col}">${FC.RAR_LABEL[r]}</b>`, dur * .74);
+      noise(dur / 1000, 250, 2600, .14); const rh2 = riser(); later(() => rh2.stop(), dur - 60);
+      let hbT = 600; const hb = () => { if (!alive || !stage.querySelector('#wos')) return; thump(.12 + (1 - hbT / 600) * .1); vib(12); hbT = Math.max(190, hbT - 40); later(hb, hbT); }; later(hb, 500);
+      const t0 = performance.now();
+      const loop = t => {
+        if (!alive || !stage.querySelector('#wos')) return;
+        const k = Math.min(1, (t - t0) / dur);
+        sil.style.transform = `translate(${Math.sin(k * 16) * 7 * (1 - k)}px,${-Math.abs(Math.sin(k * 24)) * 10 * k}px) scale(${.06 + 2.0 * Math.pow(k, 2.5)})`;
+        halo.style.opacity = (.55 + .45 * k).toFixed(2); halo.style.transform = `scale(${(.25 + k * k * 5).toFixed(2)})`;
+        if (k > .8) m.style.setProperty('--chg', ((k - .8) * 5).toFixed(2));
+        if (k >= 1) { end(); return; }
+        requestAnimationFrame(loop);
+      };
+      const end = () => {
+        flash(); drop(); shake(true); vib([70, 40, 160]); rings(4, col);
+        fx.burst(cx(), cy(), 220, r === 'icon' ? RAINBOW : [col, '#fff'], 12, .12); fx.lightning(cx(), cy(), 9, col);
+        m.classList.remove('tense'); later(next, 80);
+      };
+      requestAnimationFrame(loop);
+    }
+
     /* 2) 선수 한 명씩 워크아웃 */
-    function reveal(i) {
+    function reveal(i, walked) {
+      if (!walked && i === got.length - 1 && RANK[FC.rarity(FC.ovr(got[i]))] >= 2) { const pp = got[i], rr = FC.rarity(FC.ovr(pp)); walkout(pp, rr, RANK[rr], () => reveal(i, true)); return; }
+      const wk = !!walked;
       const p = got[i], r = FC.rarity(FC.ovr(p)), col = RC[r], rk = RANK[r], last = i === got.length - 1;
       m.style.setProperty('--c', col);
       m.classList.toggle('icon', r === 'icon'); m.classList.toggle('wc', r === 'wc');
       stage.onpointerdown = stage.onpointerup = stage.onpointercancel = null;
       const nm = [...p.name].map((ch, k) => `<i style="--k:${k}">${ch}</i>`).join('');
-      stage.innerHTML = `${rk >= 3 ? `<div class="pkbig">${r === 'icon' ? 'ICON' : 'WORLD CLASS'}</div>` : ''}<div class="pkspot"></div>
+      stage.innerHTML = `${rk >= 2 ? '<div class="pkrays"></div>' : ''}${rk >= 3 ? `<div class="pkbig">${r === 'icon' ? 'ICON' : 'WORLD CLASS'}</div>` : ''}<div class="pkspot"></div>
         <div class="pkinfo"><div class="pkpos" id="pkpos">?</div><div class="pkovr" id="pkovr">0</div></div>
         <div class="pkhero" id="pkhero"><div class="tilt"><div class="fc"><div class="fb">?</div><div class="ff"><div class="scale">${cardHTML(p)}</div>${rk >= 3 ? '<div class="foil"></div>' : ''}<div class="glare"></div></div></div></div></div>
         <div class="pknm" id="pknm"><span style="color:${col}">${FC.RAR_LABEL[r]}</span><b>${nm}</b></div><div class="pkbtns" id="pkbtns"></div>`;
       const ovrEl = stage.querySelector('#pkovr'), posEl = stage.querySelector('#pkpos'), hero = stage.querySelector('#pkhero');
       const target = FC.ovr(p), dur = 800 + rk * 330, t0 = performance.now();
       let done = false, ti = 0;
-      cls(hero, 'rise');
-      if (rk >= 3) { m.classList.add('tense'); thump(.14); }
+      cls(hero, wk ? 'slam' : 'rise');
+      if (rk >= 3 && !wk) { m.classList.add('tense'); thump(.14); }
+      if (!wk) whoosh();
       const finish = () => {
         if (done) return; done = true;
         posEl.textContent = p.pos; ovrEl.textContent = target;
         m.classList.remove('tense');
         stage.querySelector('.fc').classList.add('open');
         hero.classList.add('lit');
+        if (wk) crack();
         flash(); rings(1 + rk, col); shake(rk >= 3);
         fx.burst(cx(), cy() - 20, 50 + rk * 70, r === 'icon' ? RAINBOW : [col, '#fff'], 6 + rk * 2.5, .1);
         thump(.16 + rk * .05); tone(440 + rk * 110, .5, 'triangle', .07, 880 + rk * 220);
         later(() => chord([523, 659, 784].map(f => f * (1 + rk * .12)), .7, 'triangle', .1), 150);
         vib(rk >= 3 ? [40, 30, 90] : 25);
         if (rk >= 3) {
+          const nsh = FC.low ? 5 : 11;
+          for (let q = 0; q < nsh; q++) { const sh = document.createElement('div'); sh.className = 'pksh'; sh.style.setProperty('--a', (q * 360 / nsh + Math.random() * 20) + 'deg'); sh.style.animationDelay = (Math.random() * .08) + 's'; m.appendChild(sh); setTimeout(() => sh.remove(), 1200); }
+          drop();
           cls(stage, 'zoomhit', 1200); m.classList.add('cine2');
           fx.lightning(cx(), cy() - 20, 6 + rk * 2, col); fx.rain(r === 'icon' ? RAINBOW : [col, '#fff'], 90);
           tone(50, 1.1, 'sawtooth', .08, 26); noise(.8, 5000, 300, .2);
@@ -2320,6 +2414,7 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
         if (r === 'icon') {
           later(() => { fx.burst(cx(), cy() - 20, 160, RAINBOW, 13, .08); flash(); rings(3, '#ffe9a0'); chord([392, 523, 659, 784], 1.4, 'sine', .14); }, 420);
           fx.embers(RAINBOW, 120);
+          [392, 494, 587, 784, 988, 1175].forEach((f, q) => later(() => tone(f, .5, 'triangle', .08, f * 1.01), 600 + q * 110));
         }
         later(() => stage.querySelector('#pknm').classList.add('show'), 260);
         const bt = stage.querySelector('#pkbtns');
@@ -2335,6 +2430,13 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
         };
         stage.onpointerleave = () => { hero.style.setProperty('--rx', '0deg'); hero.style.setProperty('--ry', '0deg'); };
       };
+      const crack = () => {
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'pkcrk'); svg.setAttribute('viewBox', '0 0 100 100'); svg.setAttribute('preserveAspectRatio', 'none');
+        let d = ''; const n = FC.low ? 7 : 12;
+        for (let q = 0; q < n; q++) { let x = 50, y = 46, a = q / n * Math.PI * 2 + Math.random() * .3; d += `M50 46`; for (let s = 0; s < 6; s++) { a += (Math.random() - .5) * .7; const len = 6 + Math.random() * 9; x += Math.cos(a) * len; y += Math.sin(a) * len * 1.5; d += `L${x.toFixed(1)} ${y.toFixed(1)}`; } }
+        svg.innerHTML = `<path d="${d}" fill="none" stroke="#fff" stroke-width=".5" stroke-linejoin="bevel" vector-effect="non-scaling-stroke" style="stroke-width:2.2px;filter:drop-shadow(0 0 6px ${col})"/>`;
+        m.appendChild(svg); setTimeout(() => svg.remove(), 1700);
+      };
       const step = () => {
         if (done || !alive) return;
         const k = Math.min(1, (performance.now() - t0) / dur);
@@ -2345,7 +2447,7 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
         if (k >= 1) { later(finish, 220 + rk * 120); return; }
         later(step, 55);
       };
-      step();
+      if (wk) { posEl.textContent = p.pos; ovrEl.textContent = target; stage.querySelector('.fc').classList.add('open'); later(finish, 280); } else step();
       stage.onclick = () => finish();
     }
 
@@ -2355,10 +2457,11 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
       m.classList.remove('icon', 'wc', 'cine', 'tense'); m.style.setProperty('--c', bc);
       m.querySelector('#pkskip').hidden = true;
       const ok = (pack.cur === 'coin' ? s.coins : s.fp) >= pack.cost;
-      const order = got.slice().reverse();
-      stage.innerHTML = `<div class="pksum"><h2>획득한 선수</h2><div class="pkgrid">${order.map((p, k) => `<div class="pkc${k === 0 ? ' best' : ''}" style="animation-delay:${k * 110}ms">${k === 0 ? '<em>BEST</em>' : ''}${cardHTML(p)}</div>`).join('')}</div>
+      const order = got.slice().reverse(), tot = got.reduce((a, p) => a + FC.ovr(p), 0);
+      stage.innerHTML = `<div class="pksum"><h2>획득한 선수</h2><div class="pktot">TOTAL OVR <b id="pktotn">0</b></div><div class="pkgrid">${order.map((p, k) => `<div class="pkc${k === 0 ? ' best' : ''}" style="animation-delay:${k * 110}ms">${k === 0 ? '<em>BEST</em>' : ''}${cardHTML(p)}</div>`).join('')}</div>
         <div class="row" style="justify-content:center;margin-top:18px"><button class="btn big" id="pkok">확인</button><button class="btn sec" id="pkagain" ${ok ? '' : 'disabled'}>한 번 더 (${pack.cur === 'coin' ? '●' : '◆'} ${fmt(pack.cost)})</button></div></div>`;
       fx.burst(cx(), cy(), 60, [bc, '#fff'], 6, .12); if (RANK[bestR] >= 3) fx.rain([bc, '#fff'], 50);
+      { const te = stage.querySelector('#pktotn'), t0 = performance.now(); const tick = () => { if (!alive || !te.isConnected) return; const k = Math.min(1, (performance.now() - t0) / 900); te.textContent = Math.round(tot * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); }; tick(); }
       stage.querySelector('#pkok').onclick = () => { close(); render(); };
       stage.querySelector('#pkagain').onclick = () => { close(); render(); openPack(pack); };
     }
@@ -2609,6 +2712,7 @@ void main(){ gl_FragColor = vec4(vC, vA); }`;
       '로비 테마 5종: 기본 / 블랙골드 / 그린 / 퍼플 네온 / 레드',
       '업데이트 내역을 버전 버튼(8.0, 5.0, 4.1 ...)으로 골라서 볼 수 있게 변경',
       '상점 탭에 선수팩·이적시장·진화를 묶고 위 버튼으로 전환',
+      '뽑기 완전 개편: 팩을 좌우로 당겨 찢고(드래그), 월드클래스·ICON은 어두운 터널에서 선수 실루엣이 걸어 나오는 워크아웃(포지션→오버롤→등급 단서) 후 화면 균열과 함께 카드가 꽂히는 슬램 연출, 결과 화면 TOTAL OVR 카운트업',
       '이전 4.2 업데이트는 VER 5.0으로 표기가 바뀌었습니다'
     ]],
     ['VER 5.0', '신규 선수 · 이터널 카드 디자인', [
